@@ -4,3 +4,4 @@
 - **Classe `container` junto com outra classe que define `padding`** zera o espaço lateral (o título das páginas encostou na borda no celular). Na outra classe, mude só `padding-top`.
 - **Faixas com rolagem lateral** (próximo jogo, atalhos) mostram barra de rolagem no celular: esconda com `scrollbar-width: none` e `::-webkit-scrollbar`.
 - **Conferir no celular (375 px)** todas as páginas, medindo `document.documentElement.scrollWidth` (tem que dar 375).
+- **GitHub Pages guarda CSS/JS no navegador por 10 min**: depois de publicar, quem já tinha aberto o site viu o HTML novo com o CSS e o JS velhos (página quebrada). Ao mudar CSS ou JS, aumente o número em `?v=` nos links dos arquivos (todas as páginas).
