@@ -87,3 +87,11 @@ O que fazer:
 - [x] vasco.com.br testado como fonte: devolve página vazia para programas (bloqueio) e não tem lista pública; fica de fora, sem contornar
 - [x] Fotos nos 3 destaques (decisão do Fabio, 15/12): o site aponta para a foto de capa do portal (não copia o arquivo), com o nome do portal em cima; topo = 3 mais recentes que têm foto; lista "Últimas" sem foto
 - [x] Logo/ícone do site no lugar da foto é descartado
+
+## Plano 9: notícias separadas por dia (15/12/2026)
+- [x] Títulos de dia ("Hoje", "Ontem", "Sábado, 12 de dezembro") e a hora ao lado de cada notícia
+- [x] Igual na capa ("Últimas") e na página Notícias; a busca mantém a separação por dia
+- [x] Destaques do topo sem o nome do portal (só "há X h"); a fonte aparece só dentro da matéria
+- [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
+- [x] Faixa preta do topo mais alta (90px no computador, 68px no celular) para a logo do site que vai entrar depois
+- [ ] Quando a logo chegar: colocar no lugar do nome escrito (PNG ou SVG, fundo transparente, que funcione sobre preto)

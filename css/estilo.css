@@ -28,8 +28,10 @@ img { max-width: 100%; display: block; }
 
 /* topo */
 .topo { background: var(--preto); color: #fff; position: sticky; top: 0; z-index: 50; border-bottom: 3px solid var(--vermelho); }
-.topo .container { display: flex; align-items: center; justify-content: space-between; height: 54px; }
-.marca { font-family: var(--cond); font-weight: 700; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .01em; }
+/* faixa mais alta: espaço para a logo do site (até ~70px de altura no computador e ~52px no celular) */
+.topo .container { display: flex; align-items: center; justify-content: space-between; height: 90px; }
+.marca { font-family: var(--cond); font-weight: 700; font-size: 2rem; text-transform: uppercase; letter-spacing: .01em; }
+@media (max-width: 699px) { .topo .container { height: 68px; } .marca { font-size: 1.6rem; } }
 .menu { display: none; }
 .menu a { font-family: var(--cond); font-weight: 600; text-transform: uppercase; font-size: 1.05rem; padding: 0 12px; color: #bbb; line-height: 54px; display: inline-block; }
 .menu a:hover, .menu a.ativo { color: #fff; }
@@ -212,7 +214,10 @@ img { max-width: 100%; display: block; }
 /* lista de notícias no estilo "data - dia - hora - título (portal)" */
 .lista-noticias { list-style: none; }
 .lista-noticias li { border-bottom: 1px solid #eee; }
-.lista-noticias a { display: block; padding: 6px 0; font-size: .92rem; line-height: 1.4; }
+.lista-noticias a { display: grid; grid-template-columns: 46px 1fr; gap: 8px; padding: 6px 0; font-size: .92rem; line-height: 1.4; }
+.nl-hora { color: var(--cinza); font-size: .82rem; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.dia-noticias { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 1rem; color: var(--vermelho); margin: 16px 0 2px; padding-bottom: 3px; border-bottom: 1px solid var(--linha); }
+.dia-noticias:first-child { margin-top: 6px; }
 .lista-noticias a:hover .nl-titulo { text-decoration: underline; }
 .nl-data { color: var(--cinza); font-size: .82rem; }
 .nl-titulo { font-weight: 700; }

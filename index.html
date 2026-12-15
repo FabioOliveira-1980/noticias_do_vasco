@@ -6,7 +6,7 @@
   <title>Notícias do Vasco</title>
   <meta name="description" content="Notícias, jogos, tabela e elenco do Vasco.">
   <meta name="theme-color" content="#111111">
-  <link rel="stylesheet" href="css/estilo.css?v=20">
+  <link rel="stylesheet" href="css/estilo.css?v=23">
 </head>
 <body data-pagina="inicio">
   <main class="container">
@@ -17,7 +17,7 @@
     <div class="grade-principal">
       <section class="secao">
         <div class="secao-titulo"><h2>Últimas</h2><a href="noticias.html">todas as notícias</a></div>
-        <ul class="lista-noticias" id="ultimas"></ul>
+        <div id="ultimas"></div>
       </section>
 
       <aside class="secao">
@@ -39,20 +39,21 @@
     <p class="aviso-exemplo">Notícias: ge, SuperVasco e CRVG (site oficial do clube). Ao clicar, a matéria abre no portal, em outra aba.</p>
   </main>
 
-  <script src="js/dados.js?v=20"></script>
+  <script src="js/dados.js?v=23"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/brasileirao.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/carioca.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/copa-do-brasil.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/sul-americana.js"></script>
-  <script src="js/jogos.js?v=20"></script>
-  <script src="js/site.js?v=20"></script>
-  <script src="js/noticias.js?v=20"></script>
+  <script src="js/jogos.js?v=23"></script>
+  <script src="js/site.js?v=23"></script>
+  <script src="js/noticias.js?v=23"></script>
   <script>
-    const { D, esc, proximos, realizados, partidaHTML, dataJogo, confronto, portais, abrir, quando, linhaNoticia } = Site;
+    const { D, esc, proximos, realizados, partidaHTML, dataJogo, confronto, portais, abrir, quando, listaPorDia } = Site;
     const todas = portais();
-    const fonte = n => '<span class="tag">' + esc(n.f) + '</span> <span class="meta">' + quando(n.d) + "</span>";
+    // sem o nome do portal: ele aparece só dentro da matéria; aqui fica só há quanto tempo saiu
+    const fonte = n => '<span class="meta">' + quando(n.d) + "</span>";
 
-    // as 3 mais recentes que têm foto ficam no topo, com a foto de capa do portal (o arquivo fica no portal; o nome dele aparece em cima)
+    // as 3 mais recentes que têm foto ficam no topo, com a foto de capa do portal (o arquivo fica no portal)
     const foto = n => '<div class="capa">' + (n.i ? '<img src="' + esc(n.i) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "") + "</div>";
     const comFoto = todas.filter(n => n.i);
     const [principal, ...outras] = comFoto.length >= 3 ? comFoto : todas;
@@ -75,7 +76,8 @@
       '<a class="atalho" href="' + a.href + '"><strong>' + a.titulo + "</strong>" + esc(a.sub) + "</a>"
     ).join("");
 
-    document.getElementById("ultimas").innerHTML = todas.filter(n => n !== principal && !outras.slice(0, 2).includes(n)).slice(0, 30).map(linhaNoticia).join("") || '<li class="vazio">Nenhuma notícia agora.</li>';
+    const ultimas = todas.filter(n => n !== principal && !outras.slice(0, 2).includes(n)).slice(0, 30);
+    document.getElementById("ultimas").innerHTML = listaPorDia(ultimas) || '<p class="vazio">Nenhuma notícia agora.</p>';
 
     document.getElementById("painel-proximo").innerHTML = prox
       ? partidaHTML(prox) + '<div class="jogo-info"><strong>' + esc(prox.competicao) + "</strong>, " + esc(dataJogo(prox)) + "<br>" + esc(prox.local) + (prox.transmissao ? " · " + esc(prox.transmissao) : "") + "</div>"

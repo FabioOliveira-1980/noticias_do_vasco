@@ -17,3 +17,6 @@
 - Um script falhou no meio, mas o comando seguinte subiu o ?v= mesmo assim. O navegador guardou o CSS antigo com o número novo.
 - Regra: só subir o ?v= depois que a edição der certo (encadear com &&), e conferir no navegador se o estilo novo carregou.
 - Repetiu (15/12): o comando de subir o ?v= estava separado por ";" e rodou depois de um script que falhou. Sempre usar "script && sed".
+
+## Pedido do Fabio vale para o site todo
+- Ele pediu "sem a fonte" e eu tirei só da lista, deixando nos destaques. Quando ele pede para tirar algo, tirar de todos os lugares onde aparece, ou perguntar se é só num lugar.

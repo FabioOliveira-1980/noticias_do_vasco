@@ -50,13 +50,25 @@
     if (min < 24 * 60) return "há " + Math.round(min / 60) + " h";
     return new Date(iso).toLocaleDateString("pt-BR", { ...fusoSP, day: "numeric", month: "2-digit" });
   }
-  // linha no estilo "15/12/2026 - TER - 00:25 - Título"
-  function linhaNoticia(n) {
-    const d = new Date(n.d);
-    const data = d.toLocaleDateString("pt-BR", fusoSP);
-    const dia = d.toLocaleDateString("pt-BR", { ...fusoSP, weekday: "short" }).replace(".", "").slice(0, 3).toUpperCase();
-    const hora = d.toLocaleTimeString("pt-BR", { ...fusoSP, hour: "2-digit", minute: "2-digit" });
-    return '<li><a' + abrir(n) + '><span class="nl-data">' + data + " - " + dia + " - " + hora + ' - </span><span class="nl-titulo">' + esc(n.t) + "</span></a></li>";
+  // notícias separadas por dia ("Hoje", "Ontem", "Sábado, 12 de dezembro"), com a hora ao lado de cada uma
+  const diaSP = d => new Date(d).toLocaleDateString("en-CA", fusoSP);
+  function nomeDoDia(iso) {
+    const k = diaSP(iso);
+    if (k === diaSP(Date.now())) return "Hoje";
+    if (k === diaSP(Date.now() - 86400000)) return "Ontem";
+    const t = new Date(iso).toLocaleDateString("pt-BR", { ...fusoSP, weekday: "long", day: "numeric", month: "long" });
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function listaPorDia(itens) {
+    const grupos = [];
+    for (const n of itens) {
+      const k = diaSP(n.d);
+      if (!grupos.length || grupos[grupos.length - 1].k !== k) grupos.push({ k, nome: nomeDoDia(n.d), itens: [] });
+      grupos[grupos.length - 1].itens.push(n);
+    }
+    return grupos.map(g => '<h3 class="dia-noticias">' + g.nome + '</h3><ul class="lista-noticias">' + g.itens.map(n =>
+      '<li><a' + abrir(n) + '><span class="nl-hora">' + new Date(n.d).toLocaleTimeString("pt-BR", { ...fusoSP, hour: "2-digit", minute: "2-digit" }) +
+      '</span><span class="nl-titulo">' + esc(n.t) + "</span></a></li>").join("") + "</ul>").join("");
   }
   // jogos sem data ficam no fim, na ordem das rodadas
   const proximos = () => D.jogos.filter(j => !j.gols && (!j.data || new Date(j.data) > new Date()))
@@ -131,5 +143,5 @@
     if (corpo && !(D.tabela || []).length) corpo.innerHTML = '<p class="meta">Classificação indisponível no momento.</p>';
   });
 
-  window.Site = { D, esc, capa, dataCurta, dataJogo, tempoAtras, noticiasOrdenadas, portais, abrir, quando, linhaNoticia, proximos, realizados, partidaHTML, resultado, confronto };
+  window.Site = { D, esc, capa, dataCurta, dataJogo, tempoAtras, noticiasOrdenadas, portais, abrir, quando, listaPorDia, proximos, realizados, partidaHTML, resultado, confronto };
 })();

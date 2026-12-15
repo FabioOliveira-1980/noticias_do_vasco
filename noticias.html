@@ -6,34 +6,34 @@
   <title>Notícias | Notícias do Vasco</title>
   <meta name="description" content="Todas as notícias do Vasco por editoria.">
   <meta name="theme-color" content="#111111">
-  <link rel="stylesheet" href="css/estilo.css?v=20">
+  <link rel="stylesheet" href="css/estilo.css?v=23">
 </head>
 <body data-pagina="noticias">
   <div class="container pagina-titulo"><h1>Notícias</h1></div>
 
   <main class="container secao">
     <input class="busca" type="search" id="busca" placeholder="Buscar notícia…" aria-label="Buscar notícia">
-    <ul class="lista-noticias" id="lista"></ul>
+    <div id="lista"></div>
     <p class="aviso-exemplo">Notícias: ge, SuperVasco e CRVG (site oficial do clube). Ao clicar, a matéria abre no portal, em outra aba.</p>
   </main>
 
-  <script src="js/dados.js?v=20"></script>
+  <script src="js/dados.js?v=23"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/brasileirao.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/carioca.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/copa-do-brasil.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/sul-americana.js"></script>
-  <script src="js/jogos.js?v=20"></script>
-  <script src="js/site.js?v=20"></script>
-  <script src="js/noticias.js?v=20"></script>
+  <script src="js/jogos.js?v=23"></script>
+  <script src="js/site.js?v=23"></script>
+  <script src="js/noticias.js?v=23"></script>
   <script>
-    const { portais, linhaNoticia } = Site;
+    const { portais, listaPorDia } = Site;
     const busca = document.getElementById("busca");
     const sem = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
     function lista() {
       const q = sem(busca.value.trim());
       const itens = portais().filter(n => !q || sem(n.t + " " + n.r).includes(q));
-      document.getElementById("lista").innerHTML = itens.map(linhaNoticia).join("") || '<li class="vazio">Nenhuma notícia encontrada.</li>';
+      document.getElementById("lista").innerHTML = listaPorDia(itens) || '<p class="vazio">Nenhuma notícia encontrada.</p>';
     }
     busca.addEventListener("input", lista);
     lista();
