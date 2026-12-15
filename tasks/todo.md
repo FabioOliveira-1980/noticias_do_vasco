@@ -74,3 +74,16 @@ O que fazer:
 - [x] Cada competição tem endereço próprio: jogos.html#carioca, #brasileirao, #copa-do-brasil, #sul-americana
 - [x] Conferido: 9 + 38 + 8 + 14 = 69 jogos e 11 + 52 + 12 + 21 = 96 gols, igual à temporada toda
 - [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
+
+## Plano 8: notícias reais dos portais, estilo NETVASCO sem copiar (15/12/2026)
+- [x] scripts/gerar-noticias.js lê as listas públicas do ge, do SuperVasco e do CRVG (crvascodagama.com/feed) e grava js/noticias.js (80 mais recentes)
+- [x] Guarda só título, linha fina, data, portal e link; texto e fotos ficam nos portais
+- [x] SuperVasco não manda a hora na lista: lê a hora de publicação na página da matéria (só nas novas)
+- [x] Capa: as 3 mais recentes no topo (sem foto); "Últimas" em lista "data - dia - hora - título (portal)"
+- [x] Página Notícias: lista completa com busca, todas as fontes juntas, sem o nome do portal no fim; links abrem em outra aba
+- [x] Automação do GitHub passa a rodar a cada hora e atualiza jogos, gols e notícias
+- [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
+- [ ] Decidir: tirar as notícias de exemplo de js/dados.js e a página noticia.html (não aparecem mais em lugar nenhum)
+- [x] vasco.com.br testado como fonte: devolve página vazia para programas (bloqueio) e não tem lista pública; fica de fora, sem contornar
+- [x] Fotos nos 3 destaques (decisão do Fabio, 15/12): o site aponta para a foto de capa do portal (não copia o arquivo), com o nome do portal em cima; topo = 3 mais recentes que têm foto; lista "Últimas" sem foto
+- [x] Logo/ícone do site no lugar da foto é descartado

@@ -209,6 +209,20 @@ img { max-width: 100%; display: block; }
 .ao-vivo .c-placar small { color: var(--vermelho); font-weight: 700; text-transform: uppercase; }
 .jogo-linha:hover:not(.cab) { filter: brightness(.97); }
 
+/* lista de notícias no estilo "data - dia - hora - título (portal)" */
+.lista-noticias { list-style: none; }
+.lista-noticias li { border-bottom: 1px solid #eee; }
+.lista-noticias a { display: block; padding: 6px 0; font-size: .92rem; line-height: 1.4; }
+.lista-noticias a:hover .nl-titulo { text-decoration: underline; }
+.nl-data { color: var(--cinza); font-size: .82rem; }
+.nl-titulo { font-weight: 700; }
+.nl-fonte { color: var(--vermelho); font-size: .8rem; }
+.destaques .tag + .meta { margin-left: 4px; }
+.destaques p { color: #333; font-size: .95rem; margin-top: 4px; }
+.destaque-principal { display: block; padding: 6px 0 4px; }
+.destaque-principal .capa { margin-bottom: 10px; }
+.destaque-principal h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
+
 /* menu Competições ao lado do título da temporada */
 .titulo-comp { align-items: flex-end; flex-wrap: wrap; gap: 4px 20px; padding-bottom: 6px; }
 .competicoes { text-align: right; }

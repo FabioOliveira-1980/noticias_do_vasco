@@ -16,3 +16,4 @@
 ## Script de edição que falha não pode subir o ?v=
 - Um script falhou no meio, mas o comando seguinte subiu o ?v= mesmo assim. O navegador guardou o CSS antigo com o número novo.
 - Regra: só subir o ?v= depois que a edição der certo (encadear com &&), e conferir no navegador se o estilo novo carregou.
+- Repetiu (15/12): o comando de subir o ?v= estava separado por ";" e rodou depois de um script que falhou. Sempre usar "script && sed".

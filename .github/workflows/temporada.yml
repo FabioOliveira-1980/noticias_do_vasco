@@ -1,8 +1,8 @@
-name: Atualizar jogos e gols
+name: Atualizar jogos, gols e notícias
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # a cada 3 horas (horário UTC)
+    - cron: "17 * * * *"   # a cada hora (horário UTC)
   workflow_dispatch:
 
 permissions:
@@ -16,12 +16,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node scripts/gerar-noticias.js
       - run: node scripts/gerar-temporada.js
       - name: Enviar se mudou
         run: |
-          if git diff --quiet js/temporada.js; then echo "Sem mudanças"; exit 0; fi
+          if git diff --quiet js/temporada.js js/noticias.js; then echo "Sem mudanças"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add js/temporada.js
-          git commit -m "Atualizar jogos e gols"
+          git add js/temporada.js js/noticias.js
+          git commit -m "Atualizar jogos, gols e notícias"
           git push

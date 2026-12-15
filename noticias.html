@@ -6,56 +6,37 @@
   <title>Notícias | Notícias do Vasco</title>
   <meta name="description" content="Todas as notícias do Vasco por editoria.">
   <meta name="theme-color" content="#111111">
-  <link rel="stylesheet" href="css/estilo.css?v=14">
+  <link rel="stylesheet" href="css/estilo.css?v=20">
 </head>
 <body data-pagina="noticias">
   <div class="container pagina-titulo"><h1>Notícias</h1></div>
 
   <main class="container secao">
     <input class="busca" type="search" id="busca" placeholder="Buscar notícia…" aria-label="Buscar notícia">
-    <div class="filtros" id="filtros" role="tablist" aria-label="Editorias"></div>
-    <div class="lista" id="lista"></div>
+    <ul class="lista-noticias" id="lista"></ul>
+    <p class="aviso-exemplo">Notícias: ge, SuperVasco e CRVG (site oficial do clube). Ao clicar, a matéria abre no portal, em outra aba.</p>
   </main>
 
-  <script src="js/dados.js?v=14"></script>
+  <script src="js/dados.js?v=20"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/brasileirao.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/carioca.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/copa-do-brasil.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/sul-americana.js"></script>
-  <script src="js/jogos.js?v=14"></script>
-  <script src="js/site.js?v=14"></script>
+  <script src="js/jogos.js?v=20"></script>
+  <script src="js/site.js?v=20"></script>
+  <script src="js/noticias.js?v=20"></script>
   <script>
-    const { D, esc, capa, tempoAtras, noticiasOrdenadas } = Site;
-    const params = new URLSearchParams(location.search);
-    let cat = params.get("cat") || "Todas";
+    const { portais, linhaNoticia } = Site;
     const busca = document.getElementById("busca");
+    const sem = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-    function chips() {
-      document.getElementById("filtros").innerHTML = ["Todas", ...D.categorias].map(c =>
-        '<button class="chip' + (c === cat ? " ativo" : "") + '" role="tab" aria-selected="' + (c === cat) + '" data-cat="' + esc(c) + '">' + esc(c) + "</button>"
-      ).join("");
-    }
     function lista() {
-      const q = busca.value.trim().toLowerCase();
-      const itens = noticiasOrdenadas().filter(n =>
-        (cat === "Todas" || n.categoria === cat) &&
-        (!q || (n.titulo + " " + n.resumo).toLowerCase().includes(q))
-      );
-      document.getElementById("lista").innerHTML = itens.length
-        ? itens.map(n =>
-            '<a class="card" href="noticia.html?id=' + encodeURIComponent(n.id) + '">' + capa(n) +
-            '<div><span class="tag">' + esc(n.categoria) + "</span><h3>" + esc(n.titulo) + "</h3><p>" + esc(n.resumo) + '</p><span class="meta">' + tempoAtras(n.data) + " · " + esc(n.autor) + "</span></div></a>"
-          ).join("")
-        : '<div class="vazio">Nenhuma notícia encontrada.</div>';
+      const q = sem(busca.value.trim());
+      const itens = portais().filter(n => !q || sem(n.t + " " + n.r).includes(q));
+      document.getElementById("lista").innerHTML = itens.map(linhaNoticia).join("") || '<li class="vazio">Nenhuma notícia encontrada.</li>';
     }
-    document.getElementById("filtros").addEventListener("click", e => {
-      const b = e.target.closest(".chip"); if (!b) return;
-      cat = b.dataset.cat;
-      history.replaceState(null, "", cat === "Todas" ? "noticias.html" : "noticias.html?cat=" + encodeURIComponent(cat));
-      chips(); lista();
-    });
     busca.addEventListener("input", lista);
-    chips(); lista();
+    lista();
   </script>
 </body>
 </html>

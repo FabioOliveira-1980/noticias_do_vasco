@@ -39,6 +39,25 @@
     return '<div class="capa">' + (n.imagem ? '<img src="' + esc(n.imagem) + '" alt="" loading="lazy">' : "") + "</div>";
   }
   const noticiasOrdenadas = () => D.noticias.slice().sort((a, b) => b.data.localeCompare(a.data));
+
+  // notícias dos portais (js/noticias.js): a lista leva para a matéria original, em outra aba
+  const fusoSP = { timeZone: "America/Sao_Paulo" };
+  const portais = () => (window.NOTICIAS ? NOTICIAS.itens : []);
+  const abrir = n => ' href="' + esc(n.l) + '" target="_blank" rel="noopener"';
+  function quando(iso) {
+    const min = Math.round((Date.now() - new Date(iso)) / 60000);
+    if (min < 60) return "há " + Math.max(min, 1) + " min";
+    if (min < 24 * 60) return "há " + Math.round(min / 60) + " h";
+    return new Date(iso).toLocaleDateString("pt-BR", { ...fusoSP, day: "numeric", month: "2-digit" });
+  }
+  // linha no estilo "15/12/2026 - TER - 00:25 - Título"
+  function linhaNoticia(n) {
+    const d = new Date(n.d);
+    const data = d.toLocaleDateString("pt-BR", fusoSP);
+    const dia = d.toLocaleDateString("pt-BR", { ...fusoSP, weekday: "short" }).replace(".", "").slice(0, 3).toUpperCase();
+    const hora = d.toLocaleTimeString("pt-BR", { ...fusoSP, hour: "2-digit", minute: "2-digit" });
+    return '<li><a' + abrir(n) + '><span class="nl-data">' + data + " - " + dia + " - " + hora + ' - </span><span class="nl-titulo">' + esc(n.t) + "</span></a></li>";
+  }
   // jogos sem data ficam no fim, na ordem das rodadas
   const proximos = () => D.jogos.filter(j => !j.gols && (!j.data || new Date(j.data) > new Date()))
     .sort((a, b) => (a.data || "9999").localeCompare(b.data || "9999") || (parseInt(a.rodada) || 0) - (parseInt(b.rodada) || 0));
@@ -112,5 +131,5 @@
     if (corpo && !(D.tabela || []).length) corpo.innerHTML = '<p class="meta">Classificação indisponível no momento.</p>';
   });
 
-  window.Site = { D, esc, capa, dataCurta, dataJogo, tempoAtras, noticiasOrdenadas, proximos, realizados, partidaHTML, resultado, confronto };
+  window.Site = { D, esc, capa, dataCurta, dataJogo, tempoAtras, noticiasOrdenadas, portais, abrir, quando, linhaNoticia, proximos, realizados, partidaHTML, resultado, confronto };
 })();
