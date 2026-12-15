@@ -184,26 +184,38 @@ img { max-width: 100%; display: block; }
 .rodape a:hover { color: #fff; }
 .rodape .direitos { flex-basis: 100%; font-size: .75rem; color: #777; margin-top: 8px; }
 
-/* temporada (página Jogos) */
-.temporada { margin-top: 4px; }
-.jogo-linha { display: grid; grid-template-columns: 70px 1fr auto; grid-template-areas: "data jogo placar" "data comp placar" "gols gols gols"; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--linha); font-size: .9rem; align-items: center; }
-.jogo-linha.cab { display: none; }
-.c-data { grid-area: data; font-size: .78rem; color: var(--cinza); line-height: 1.3; }
-.c-jogo { grid-area: jogo; font-weight: 700; }
-.c-jogo .nos { color: var(--preto); }
-.c-comp { grid-area: comp; font-size: .78rem; color: var(--cinza); }
-.c-placar { grid-area: placar; font-family: var(--cond); font-weight: 700; font-size: 1.35rem; text-align: center; min-width: 64px; white-space: nowrap; }
-.c-placar small { display: block; font-family: Arial, sans-serif; font-size: .7rem; font-weight: 400; color: var(--cinza); }
+/* temporada (página Jogos): um jogo por linha */
+.temporada { margin-top: 2px; overflow-x: auto; }
+.jogo-linha { display: grid; grid-template-columns: 112px 230px 70px 112px minmax(240px, max-content); gap: 0 14px; width: max-content; min-width: 100%; padding: 3px 0; border-bottom: 1px solid #eee; font-size: .88rem; align-items: baseline; white-space: nowrap; }
+.jogo-linha.cab { font-size: .72rem; color: var(--cinza); border-bottom: 1px solid var(--linha); padding: 4px 0; }
+.jogo-linha.cab > div { font: .72rem Arial, sans-serif; color: var(--cinza); }
+.c-data { color: var(--cinza); font-size: .8rem; }
+.c-jogo { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.c-jogo .curto { display: none; }
+.c-placar { font-family: var(--cond); font-weight: 700; font-size: 1.1rem; text-align: center; }
+.c-placar small { font-family: Arial, sans-serif; font-size: .7rem; font-weight: 400; color: var(--cinza); margin-left: 4px; }
 .c-placar.rV { color: #1d6b34; }
 .c-placar.rD { color: var(--vermelho); }
-.c-placar .branco { display: inline-block; width: 18px; border-bottom: 2px solid #bbb; height: 1em; vertical-align: -2px; }
-.c-gols { grid-area: gols; font-size: .8rem; color: #444; }
-.c-gols:empty { display: none; }
+.c-placar .branco { display: inline-block; width: 14px; border-bottom: 2px solid #bbb; height: .9em; vertical-align: -1px; }
+.c-comp { font-size: .82rem; }
+.c-gols { font-size: .8rem; color: #444; }
 .ao-vivo .c-placar small { color: var(--vermelho); font-weight: 700; text-transform: uppercase; }
-@media (min-width: 700px) {
-  .jogo-linha { grid-template-columns: 78px minmax(0, 1.4fr) 76px 100px minmax(0, 1.6fr); grid-template-areas: "data jogo placar comp gols"; }
-  .jogo-linha.cab { display: grid; font-size: .72rem; color: var(--cinza); padding: 6px 0; }
-  .jogo-linha.cab > div { font-family: Arial, sans-serif; font-size: .72rem; font-weight: 400; color: var(--cinza); }
-  .c-comp { font-size: .85rem; color: var(--preto); }
-  .c-gols:empty { display: block; }
+.jogo-linha:hover:not(.cab) { background: #fafafa; }
+
+/* Campanha e Artilharia */
+.resumo { display: grid; gap: 20px 40px; margin-top: 30px; }
+@media (min-width: 700px) { .resumo { grid-template-columns: 1fr 1fr; } }
+.resumo h2 { font-family: var(--cond); font-weight: 600; text-transform: uppercase; font-size: 1.5rem; margin-bottom: 4px; }
+.resumo dl div, .resumo li { font-size: .82rem; line-height: 1.55; }
+.resumo dt, .resumo dd { display: inline; }
+.resumo ul { list-style: none; }
+.resumo li b { font-weight: 400; }
+.atualizacao { font-style: italic; color: #444; margin-top: 24px; }
+@media (max-width: 699px) {
+  /* no celular, data, jogo e placar cabem na tela; competição e gols ficam arrastando para o lado */
+  .jogo-linha { grid-template-columns: 64px 156px 92px 100px minmax(200px, max-content); gap: 0 8px; font-size: .82rem; }
+  .c-data { font-size: .72rem; }
+  .c-data .dia, .c-jogo .longo { display: none; }
+  .c-jogo .curto { display: inline; }
+  .c-placar small { font-size: .62rem; margin-left: 2px; }
 }

@@ -6,40 +6,38 @@
   <title>Jogos | Notícias do Vasco</title>
   <meta name="description" content="Calendário de jogos e resultados do Vasco.">
   <meta name="theme-color" content="#111111">
-  <link rel="stylesheet" href="css/estilo.css?v=7">
+  <link rel="stylesheet" href="css/estilo.css?v=9">
 </head>
 <body data-pagina="jogos">
   <div class="container pagina-titulo"><h1>Jogos</h1></div>
 
   <main class="container secao">
-    <div class="grade-principal">
+    <div class="secao-titulo"><h2 id="titulo-temporada">Temporada</h2></div>
+    <div class="temporada" id="lista-jogos"><p class="vazio">Carregando os jogos…</p></div>
+
+    <div class="resumo">
       <section>
-        <div class="secao-titulo"><h2 id="titulo-temporada">Temporada</h2></div>
-        <div class="temporada" id="lista-jogos"><p class="vazio">Carregando os jogos…</p></div>
-        <p class="aviso-exemplo" id="fonte"></p>
+        <h2>Campanha</h2>
+        <dl id="campanha"></dl>
       </section>
-      <aside>
-        <div class="painel">
-          <div class="painel-cab"><span id="tabela-nome">Classificação</span> <a id="tabela-link" href="#">completa</a></div>
-          <div class="painel-corpo" id="painel-tabela"></div>
-        </div>
-        <div class="painel">
-          <div class="painel-cab">Últimos 5</div>
-          <div class="painel-corpo" id="forma"></div>
-        </div>
-      </aside>
+      <section>
+        <h2>Artilharia</h2>
+        <ul id="artilharia"></ul>
+      </section>
     </div>
+    <p class="atualizacao" id="atualizacao"></p>
+    <p class="aviso-exemplo">Jogos, placares e gols: ESPN.</p>
   </main>
 
-  <script src="js/dados.js?v=7"></script>
+  <script src="js/dados.js?v=9"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/brasileirao.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/carioca.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/copa-do-brasil.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/sul-americana.js"></script>
-  <script src="js/jogos.js?v=7"></script>
-  <script src="js/site.js?v=7"></script>
-  <script src="js/espn.js?v=7"></script>
-  <script src="js/temporada.js?v=7"></script>
+  <script src="js/jogos.js?v=9"></script>
+  <script src="js/site.js?v=9"></script>
+  <script src="js/espn.js?v=9"></script>
+  <script src="js/temporada.js?v=9"></script>
   <script>
     const { D, esc } = Site;
     const API = "https://site.api.espn.com/apis/site/v2/sports/soccer/all";
@@ -53,7 +51,8 @@
     const sem = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     function nomeCurto(n) {
       const ult = sem(n).split(" ").pop();
-      const achou = D.elenco.filter(p => sem(p.nome).split(" ").pop() === ult);
+      let achou = D.elenco.filter(p => sem(p.nome).split(" ").pop() === ult);
+      if (achou.length !== 1) achou = D.elenco.filter(p => sem(p.nome).split(" ")[0] === sem(n)); // "Robert" -> "Robert Renan"
       return achou.length === 1 ? achou[0].nome : n;
     }
 
@@ -67,7 +66,10 @@
       const data = d.toLocaleDateString("pt-BR", { ...fuso, day: "2-digit", month: "2-digit" });
       const hora = d.toLocaleTimeString("pt-BR", { ...fuso, hour: "2-digit", minute: "2-digit" }).replace(":00", "h").replace(":", "h");
       const dia = dias[new Date(d.toLocaleString("en-US", fuso)).getDay()];
-      const casa = j.casa ? "Vasco" : j.adversario, fora = j.casa ? j.adversario : "Vasco";
+      // nome do adversário: completo no computador, curto no celular (só se o completo for longo)
+      const curto = j.adversario.length > 14 && j.adversarioCurto ? j.adversarioCurto.trim() : j.adversario;
+      const adv = '<span class="longo">' + esc(j.adversario) + '</span><span class="curto">' + esc(curto) + "</span>";
+      const casa = j.casa ? "Vasco" : adv, fora = j.casa ? adv : "Vasco";
       let placar = '<span class="branco"></span> x <span class="branco"></span>', res = "";
       if (j.gols && j.gols[0] != null) {
         const [v, a] = j.gols;
@@ -77,8 +79,8 @@
       }
       const gols = (j.gm || []).map(g => esc(nomeCurto(g.n)) + " " + esc(g.m) + (g.t === "pen" ? " (pên.)" : g.t === "contra" ? " (contra)" : "")).join(", ");
       return '<div class="jogo-linha' + (j.estado === "in" ? " ao-vivo" : "") + '">' +
-        '<div class="c-data">' + data + " " + dia + "<br>" + hora + "</div>" +
-        '<div class="c-jogo"><span' + (j.casa ? ' class="nos"' : "") + ">" + esc(casa) + "</span> x <span" + (!j.casa ? ' class="nos"' : "") + ">" + esc(fora) + "</span></div>" +
+        '<div class="c-data">' + data + ' <span class="dia">' + dia + "</span> " + hora + "</div>" +
+        '<div class="c-jogo">' + casa + " x " + fora + "</div>" +
         '<div class="c-placar' + (res ? " r" + res : "") + '">' + placar + (j.estado === "in" ? "<small>ao vivo</small>" : "") + "</div>" +
         '<div class="c-comp">' + esc(j.comp) + "</div>" +
         '<div class="c-gols">' + gols + "</div></div>";
@@ -94,18 +96,38 @@
       document.getElementById("lista-jogos").innerHTML = lista.length
         ? '<div class="jogo-linha cab"><div class="c-data">Data</div><div class="c-jogo">Jogo</div><div class="c-placar">Placar</div><div class="c-comp">Competição</div><div class="c-gols">Gols do Vasco</div></div>' + lista.map(linha).join("")
         : '<p class="vazio">Nenhum jogo com data e hora confirmadas.</p>';
-      const feitos = todos.filter(j => j.estado === "post").slice(-5).reverse();
-      document.getElementById("forma").innerHTML = '<div class="forma">' + feitos.map(j => {
-        const r = j.gols[0] > j.gols[1] ? "V" : j.gols[0] < j.gols[1] ? "D" : "E";
-        return '<span class="resultado ' + r + '" title="' + esc(j.adversario) + '">' + r + "</span>";
-      }).join("") + "</div>";
+      resumo(lista.filter(j => j.estado === "post"));
     }
 
-    document.getElementById("painel-tabela").innerHTML =
-      '<table class="tabela"><thead><tr><th>#</th><th>Time</th><th class="num">P</th><th class="num">SG</th></tr></thead><tbody>' +
-      D.tabela.map(t => '<tr' + (t.nosso ? ' class="nosso"' : "") + '><td><span class="pos">' + t.pos + "</span></td><td>" + esc(t.time) + '</td><td class="num">' + t.pts + '</td><td class="num">' + t.sg + "</td></tr>").join("") +
-      "</tbody></table>";
-    document.getElementById("fonte").textContent = "Jogos, placares e gols: ESPN.";
+    // Campanha e Artilharia da temporada mostrada (só jogos terminados)
+    const br = (n, c) => n.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+    function resumo(feitos) {
+      const J = feitos.length;
+      const V = feitos.filter(j => j.gols[0] > j.gols[1]).length;
+      const E = feitos.filter(j => j.gols[0] === j.gols[1]).length;
+      const GP = feitos.reduce((t, j) => t + j.gols[0], 0), GC = feitos.reduce((t, j) => t + j.gols[1], 0);
+      const linhas = [["Jogos", J], ["Vitórias", V], ["Empates", E], ["Derrotas", J - V - E],
+        ["Aproveitamento", J ? Math.round((V * 3 + E) / (J * 3) * 100) + "%" : "-"],
+        ["Gols Pró", GP], ["Média de Gols Pró", J ? br(GP / J, 2) : "-"],
+        ["Gols Contra", GC], ["Média de Gols Contra", J ? br(GC / J, 2) : "-"],
+        ["Saldo de Gols", GP - GC]];
+      document.getElementById("campanha").innerHTML = linhas.map(([k, v]) => "<div><dt>" + k + ":</dt> <dd>" + v + "</dd></div>").join("");
+
+      const cont = new Map(); let contra = 0;
+      for (const j of feitos) for (const g of j.gm || []) {
+        if (g.t === "contra") { contra++; continue; }
+        const n = nomeCurto(g.n); cont.set(n, (cont.get(n) || 0) + 1);
+      }
+      const porGols = new Map();
+      for (const [n, q] of cont) porGols.set(q, (porGols.get(q) || []).concat(n));
+      const itens = [...porGols].sort((a, b) => b[0] - a[0]).map(([q, ns]) => "<li><b>" + q + ":</b> " + ns.sort((a, b) => a.localeCompare(b, "pt-BR")).map(esc).join(", ") + "</li>");
+      if (contra) itens.push("<li><b>" + contra + ":</b> gol" + (contra > 1 ? "s" : "") + " contra</li>");
+      document.getElementById("artilharia").innerHTML = itens.join("") || "<li>Nenhum gol ainda.</li>";
+
+      const ult = feitos[feitos.length - 1];
+      document.getElementById("atualizacao").textContent = ult ? "Atualização: " + new Date(ult.data).toLocaleDateString("pt-BR", fuso) : "";
+    }
+
     render();
 
     // atualiza com a ESPN na hora: placares, jogos novos e gols que ainda não estão no arquivo

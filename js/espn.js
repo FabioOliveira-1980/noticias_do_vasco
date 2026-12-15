@@ -30,6 +30,7 @@
       comp: competicoes[liga] || liga,
       casa: nos.homeAway === "home",
       adversario: eles.team.displayName,
+      adversarioCurto: eles.team.shortDisplayName || eles.team.displayName,
       escudo: eles.team.logos && eles.team.logos[0] ? eles.team.logos[0].href : "",
       local: c.venue ? c.venue.fullName : "",
       estado,

@@ -52,3 +52,11 @@ O que fazer:
 - [x] Conferido: em todos os jogos o número de autores bate com os gols do Vasco
 - [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
 - [ ] Conferir se o GitHub Actions rodou (aba Actions do repositório)
+
+## Plano 5: página Jogos mais enxuta (15/12/2026, pedido do Fabio com imagem de exemplo)
+- [x] Tirar a classificação do Carioca e os "Últimos 5" da página Jogos (a lista ocupa a largura toda)
+- [x] Um jogo por linha (data e hora juntas), com pouco espaço entre os jogos
+- [x] No celular: nome curto do adversário e data sem dia da semana; competição e gols arrastando para o lado
+- [x] Campanha (jogos, V/E/D, aproveitamento, gols, médias, saldo) e Artilharia no final, com "Atualização: data do último jogo"
+- [x] Conferido com a imagem: Campanha igual; Artilharia soma 96 gols = gols pró (a imagem tinha 95, com 1 gol contra a menos)
+- [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
