@@ -1,10 +1,5 @@
-/* ==========================================================
-   DADOS DO SITE — edite aqui
-   Todo o conteúdo abaixo é DE EXEMPLO (nomes e fatos fictícios).
-   Troque pelas notícias, jogos e elenco reais.
-   - imagem: caminho opcional, ex.: "img/noticias/treino.jpg"
-   - data: formato AAAA-MM-DD (jogos: AAAA-MM-DDTHH:MM)
-   ========================================================== */
+// Conteúdo do site. Tudo aqui é de exemplo: troque pelas notícias, jogos e elenco reais.
+// imagem / foto: caminho opcional (ex.: "img/treino.jpg"). Datas: AAAA-MM-DD; jogos: AAAA-MM-DDTHH:MM.
 window.DADOS = {
   clube: {
     nome: "Notícias do Vasco",
@@ -24,7 +19,6 @@ window.DADOS = {
       autor: "Redação",
       destaque: true,
       leituras: 9820,
-      tom: 2,
       corpo: [
         "O time saiu atrás no placar ainda no primeiro tempo, mas mudou a postura na volta do intervalo e pressionou durante toda a etapa final.",
         "O empate veio aos 31 minutos, em jogada pela direita. A virada saiu já nos acréscimos, em cabeçada após escanteio, levando São Januário à loucura.",
@@ -40,7 +34,6 @@ window.DADOS = {
       data: "2026-12-12",
       autor: "Redação",
       leituras: 6410,
-      tom: 1,
       corpo: [
         "A diretoria e os representantes do atleta chegaram a um acordo verbal para a extensão do contrato.",
         "O novo vínculo deve ir até dezembro de 2028, com aumento salarial e metas por desempenho.",
@@ -55,7 +48,6 @@ window.DADOS = {
       data: "2026-12-11",
       autor: "Redação",
       leituras: 4120,
-      tom: 3,
       corpo: [
         "Depois de empate por 1 a 1 no tempo normal, a decisão foi para as penalidades.",
         "O goleiro da equipe foi o destaque, com duas defesas, e a base garantiu vaga na final da competição.",
@@ -70,7 +62,6 @@ window.DADOS = {
       data: "2026-12-10",
       autor: "Redação",
       leituras: 3570,
-      tom: 1,
       corpo: [
         "O departamento de futebol divulgou o cronograma de preparação para a próxima temporada.",
         "O elenco se reapresenta no início de janeiro para exames médicos e testes físicos.",
@@ -85,7 +76,6 @@ window.DADOS = {
       data: "2026-12-09",
       autor: "Redação",
       leituras: 2890,
-      tom: 2,
       corpo: [
         "As Meninas da Colina seguem invictas e garantiram a classificação com uma rodada de antecedência.",
         "A adversária da semifinal será definida no próximo fim de semana."
@@ -99,7 +89,6 @@ window.DADOS = {
       data: "2026-12-08",
       autor: "Redação",
       leituras: 5210,
-      tom: 3,
       corpo: [
         "O clube lançou uma nova categoria do programa de sócio-torcedor, com valor intermediário.",
         "Entre os benefícios estão prioridade na compra de ingressos e descontos em lojas parceiras.",
@@ -114,7 +103,6 @@ window.DADOS = {
       data: "2026-12-07",
       autor: "Redação",
       leituras: 7730,
-      tom: 1,
       corpo: [
         "O nome do meia foi indicado pela análise de desempenho e agrada à comissão técnica.",
         "Por enquanto houve apenas uma consulta sobre valores e situação contratual."
@@ -128,7 +116,6 @@ window.DADOS = {
       data: "2026-12-05",
       autor: "Redação",
       leituras: 4980,
-      tom: 2,
       corpo: [
         "A próxima fase do projeto de modernização do estádio deve começar no primeiro mês do ano.",
         "Os trabalhos incluem melhorias de acessos e conforto para o torcedor."

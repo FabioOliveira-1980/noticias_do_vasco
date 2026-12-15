@@ -3,19 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Notícias do Vasco — Jogos</title>
+  <title>Jogos | Notícias do Vasco</title>
   <meta name="description" content="Calendário de jogos e resultados do Vasco.">
-  <meta name="theme-color" content="#0b0b0c">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body data-pagina="jogos">
-  <div class="pagina-titulo"><div class="container">
-    <h1>Jogos</h1>
-    <p>Calendário, onde assistir e resultados.</p>
-  </div></div>
+  <div class="container pagina-titulo"><h1>Jogos</h1></div>
 
   <main class="container secao">
     <div class="grade-principal">
@@ -68,8 +62,8 @@
       D.tabela.map(t => '<tr' + (t.nosso ? ' class="nosso"' : "") + '><td><span class="pos">' + t.pos + "</span></td><td>" + esc(t.time) + '</td><td class="num">' + t.pts + '</td><td class="num">' + t.sg + "</td></tr>").join("") +
       "</tbody></table>";
 
-    document.getElementById("forma").innerHTML = '<div style="display:flex;gap:6px">' +
-      realizados().slice(0, 5).map(j => '<span class="resultado ' + resultado(j) + '" style="font-size:.85rem;padding:6px 10px" title="' + esc(j.adversario) + '">' + resultado(j) + "</span>").join("") + "</div>";
+    document.getElementById("forma").innerHTML = '<div class="forma">' +
+      realizados().slice(0, 5).map(j => '<span class="resultado ' + resultado(j) + '" title="' + esc(j.adversario) + '">' + resultado(j) + "</span>").join("") + "</div>";
 
     render();
   </script>

@@ -1,0 +1,27 @@
+# Tarefas
+
+## Plano 1: visual de site feito por gente (15/12/2026)
+
+Sinais de IA encontrados no site:
+- Fontes Inter + Oswald carregadas do Google (a dupla mais comum em site gerado)
+- Fundo cinza com cartões brancos, bordas e cantos arredondados em tudo
+- Filtros em pílulas (cantos totalmente redondos)
+- Bloco de 4 atalhos com ícone num quadrado preto + título + subtítulo
+- Cartões que "pulam" ao passar o mouse
+- Imagens falsas com degradê e brilho diagonal
+- Logo inventado (quadrado com faixa e losango) e frase "Gigante da Colina" embaixo
+- Frases explicativas embaixo dos títulos ("Tudo sobre o Gigante da Colina, por editoria.")
+- Rodapé com frase de efeito ("Saudações vascaínas")
+- Comentários de código com faixas de "====="
+
+O que fazer:
+- [x] Fonte Barlow Condensed guardada no site (títulos, menu, números); texto com a fonte do sistema
+- [x] Fundo branco, linhas no lugar de cartões, cantos retos
+- [x] Filtros como abas sublinhadas
+- [x] Trocar os atalhos com ícone por uma faixa simples de links
+- [x] Tirar o efeito de pular e o degradê das imagens (cinza liso até ter foto)
+- [x] Logo só com o nome, sem o símbolo inventado
+- [x] Tirar frases explicativas e frases de efeito
+- [x] Comentários de código curtos
+- [x] Conferir celular (375 px) e computador, sem erros no console
+- [x] Mostrar antes/depois e só enviar ao GitHub com aprovação (aprovado em 15/12)

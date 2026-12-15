@@ -3,19 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Notícias do Vasco — Elenco</title>
+  <title>Elenco | Notícias do Vasco</title>
   <meta name="description" content="Elenco do Vasco por posição.">
-  <meta name="theme-color" content="#0b0b0c">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body data-pagina="elenco">
-  <div class="pagina-titulo"><div class="container">
-    <h1>Elenco</h1>
-    <p>Jogadores do time principal por posição.</p>
-  </div></div>
+  <div class="container pagina-titulo"><h1>Elenco</h1></div>
 
   <main class="container secao" id="elenco"></main>
 
@@ -28,10 +22,10 @@
     document.getElementById("elenco").innerHTML = grupos.map(g => {
       const js = D.elenco.filter(j => j.posicao === g).sort((a, b) => a.numero - b.numero);
       if (!js.length) return "";
-      return '<section class="elenco-grupo"><h3>' + esc(g) + '</h3><div class="elenco">' + js.map(j =>
-        '<div class="jogador"><div class="foto">' + (j.foto ? '<img src="' + esc(j.foto) + '" alt="' + esc(j.nome) + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">' : '<span class="numero">' + j.numero + "</span>") +
-        '</div><div class="info"><strong>' + esc(j.nome) + "</strong><span>#" + j.numero + " · " + esc(g.replace(/s$/, "")) + "</span></div></div>"
-      ).join("") + "</div></section>";
+      return '<section class="elenco-grupo"><h3>' + esc(g) + '</h3><ul class="elenco">' + js.map(j =>
+        '<li class="jogador"><span class="numero">' + j.numero + "</span>" + (j.foto ? '<img src="' + esc(j.foto) + '" alt="">' : "") +
+        esc(j.nome) + "</li>"
+      ).join("") + "</ul></section>";
     }).join("");
   </script>
 </body>

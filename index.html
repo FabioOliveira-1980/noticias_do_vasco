@@ -3,39 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Notícias do Vasco — Início</title>
-  <meta name="description" content="Últimas notícias, jogos, tabela e elenco do Vasco.">
-  <meta name="theme-color" content="#0b0b0c">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <title>Notícias do Vasco</title>
+  <meta name="description" content="Notícias, jogos, tabela e elenco do Vasco.">
+  <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body data-pagina="inicio">
   <main class="container">
-    <!-- Destaques -->
-    <section class="destaques" id="destaques" aria-label="Destaques"></section>
+    <section class="destaques" id="destaques"></section>
 
-    <!-- Atalhos: o que o torcedor procura no dia a dia -->
-    <section class="secao" aria-label="Atalhos">
-      <div class="atalhos" id="atalhos"></div>
-    </section>
+    <nav class="atalhos" id="atalhos"></nav>
 
     <div class="grade-principal">
-      <!-- Últimas notícias -->
       <section class="secao">
-        <div class="secao-titulo"><h2>Últimas notícias</h2><a href="noticias.html">Ver todas →</a></div>
-        <div class="lista" id="ultimas"></div>
+        <div class="secao-titulo"><h2>Últimas</h2><a href="noticias.html">mais notícias</a></div>
+        <div id="ultimas"></div>
       </section>
 
-      <!-- Barra lateral -->
       <aside class="secao">
         <div class="painel">
-          <div class="painel-cab">Próximo jogo <a href="jogos.html">Calendário</a></div>
+          <div class="painel-cab">Próximo jogo <a href="jogos.html">calendário</a></div>
           <div class="painel-corpo" id="painel-proximo"></div>
         </div>
         <div class="painel">
-          <div class="painel-cab">Último resultado <a href="jogos.html#resultados">Todos</a></div>
+          <div class="painel-cab">Último jogo <a href="jogos.html#resultados">resultados</a></div>
           <div class="painel-corpo" id="painel-ultimo"></div>
         </div>
         <div class="painel" id="tabela">
@@ -44,70 +35,61 @@
         </div>
         <div class="painel">
           <div class="painel-cab">Mais lidas</div>
-          <div class="painel-corpo"><ol class="ranking" id="mais-lidas"></ol></div>
+          <ol class="ranking painel-corpo" id="mais-lidas"></ol>
         </div>
       </aside>
     </div>
 
-    <p class="aviso-exemplo">Conteúdo de exemplo — edite <code>js/dados.js</code> para colocar as notícias reais.</p>
+    <p class="aviso-exemplo">Conteúdo de exemplo. As notícias reais entram em js/dados.js.</p>
   </main>
 
   <script src="js/dados.js"></script>
   <script src="js/site.js"></script>
   <script>
-    const { D, esc, capa, tempoAtras, noticiasOrdenadas, proximos, realizados, partidaHTML, dataJogo, icones } = Site;
+    const { D, esc, capa, tempoAtras, noticiasOrdenadas, proximos, realizados, partidaHTML, dataJogo, confronto } = Site;
     const todas = noticiasOrdenadas();
     const link = n => "noticia.html?id=" + encodeURIComponent(n.id);
 
-    // Destaque principal + 2 laterais
     const principal = todas.find(n => n.destaque) || todas[0];
-    const laterais = todas.filter(n => n !== principal).slice(0, 2);
+    const outras = todas.filter(n => n !== principal);
     document.getElementById("destaques").innerHTML =
       '<a class="destaque-principal" href="' + link(principal) + '">' + capa(principal) +
-      '<div class="texto"><span class="tag tag-solida">' + esc(principal.categoria) + "</span>" +
-      "<h1>" + esc(principal.titulo) + "</h1><p>" + esc(principal.resumo) + "</p></div></a>" +
-      '<div class="destaques-lateral">' + laterais.map(n =>
-        '<a class="card-lateral" href="' + link(n) + '">' + capa(n) +
-        '<div><span class="tag">' + esc(n.categoria) + "</span><h3>" + esc(n.titulo) + '</h3><span class="meta">' + tempoAtras(n.data) + "</span></div></a>"
+      '<span class="tag">' + esc(principal.categoria) + "</span><h1>" + esc(principal.titulo) + "</h1><p>" + esc(principal.resumo) + "</p></a>" +
+      '<div class="destaques-lateral">' + outras.slice(0, 2).map(n =>
+        '<a href="' + link(n) + '">' + capa(n) + '<span class="tag">' + esc(n.categoria) + "</span><h3>" + esc(n.titulo) + "</h3></a>"
       ).join("") + "</div>";
 
-    // Atalhos
     const prox = proximos()[0];
+    const nossa = D.tabela.find(t => t.nosso);
     const atalhos = [
-      { href: "jogos.html", icone: "jogos", titulo: "Agenda", sub: prox ? dataJogo(prox.data) : "Sem jogos marcados" },
-      { href: "#tabela", icone: "tabela", titulo: "Tabela", sub: (D.tabela.find(t => t.nosso) || {}).pos + "º lugar" },
-      { href: "noticias.html?cat=Mercado", icone: "mercado", titulo: "Mercado", sub: "Chegadas e saídas" },
-      { href: "elenco.html", icone: "elenco", titulo: "Elenco", sub: D.elenco.length + " jogadores" }
+      { href: "jogos.html", titulo: "Agenda", sub: prox ? confronto(prox) : "sem jogo marcado" },
+      { href: "#tabela", titulo: "Tabela", sub: nossa ? nossa.pos + "º, " + nossa.pts + " pontos" : "" },
+      { href: "noticias.html?cat=Mercado", titulo: "Mercado", sub: "quem chega e quem sai" },
+      { href: "elenco.html", titulo: "Elenco", sub: D.elenco.length + " jogadores" }
     ];
     document.getElementById("atalhos").innerHTML = atalhos.map(a =>
-      '<a class="atalho" href="' + a.href + '"><span class="icone">' + icones[a.icone] + "</span><strong>" + a.titulo + "</strong><span>" + esc(a.sub) + "</span></a>"
+      '<a class="atalho" href="' + a.href + '"><strong>' + a.titulo + "</strong>" + esc(a.sub) + "</a>"
     ).join("");
 
-    // Últimas notícias
-    document.getElementById("ultimas").innerHTML = todas.filter(n => n !== principal).slice(2, 8).map(n =>
+    document.getElementById("ultimas").innerHTML = outras.slice(2, 8).map(n =>
       '<a class="card" href="' + link(n) + '">' + capa(n) +
       '<div><span class="tag">' + esc(n.categoria) + "</span><h3>" + esc(n.titulo) + "</h3><p>" + esc(n.resumo) + '</p><span class="meta">' + tempoAtras(n.data) + "</span></div></a>"
     ).join("");
 
-    // Próximo jogo
     document.getElementById("painel-proximo").innerHTML = prox
-      ? partidaHTML(prox) + '<div class="jogo-info"><strong>' + esc(prox.competicao) + "</strong> · " + esc(dataJogo(prox.data)) + "<br>" + esc(prox.local) + (prox.transmissao ? " · " + esc(prox.transmissao) : "") + "</div>" +
-        '<a class="botao" href="jogos.html">Ver calendário completo</a>'
+      ? partidaHTML(prox) + '<div class="jogo-info"><strong>' + esc(prox.competicao) + "</strong>, " + esc(dataJogo(prox.data)) + "<br>" + esc(prox.local) + (prox.transmissao ? " · " + esc(prox.transmissao) : "") + "</div>"
       : '<p class="meta">Nenhum jogo marcado.</p>';
 
-    // Último resultado
     const ult = realizados()[0];
     document.getElementById("painel-ultimo").innerHTML = ult
-      ? partidaHTML(ult) + '<div class="jogo-info"><strong>' + esc(ult.competicao) + "</strong> · " + esc(dataJogo(ult.data)) + "</div>"
-      : '<p class="meta">Sem resultados ainda.</p>';
+      ? partidaHTML(ult) + '<div class="jogo-info"><strong>' + esc(ult.competicao) + "</strong>, " + esc(dataJogo(ult.data)) + "</div>"
+      : '<p class="meta">Sem resultados.</p>';
 
-    // Tabela resumida
     document.getElementById("painel-tabela").innerHTML =
-      '<table class="tabela"><thead><tr><th>#</th><th>Time</th><th class="num">P</th><th class="num">J</th><th class="num">SG</th></tr></thead><tbody>' +
-      D.tabela.map(t => '<tr' + (t.nosso ? ' class="nosso"' : "") + '><td><span class="pos">' + t.pos + "</span></td><td>" + esc(t.time) + '</td><td class="num">' + t.pts + '</td><td class="num">' + t.j + '</td><td class="num">' + t.sg + "</td></tr>").join("") +
-      "</tbody></table>";
+      '<table class="tabela"><tr><th>#</th><th>Time</th><th class="num">P</th><th class="num">J</th><th class="num">SG</th></tr>' +
+      D.tabela.map(t => "<tr" + (t.nosso ? ' class="nosso"' : "") + '><td><span class="pos">' + t.pos + "</span></td><td>" + esc(t.time) + '</td><td class="num">' + t.pts + '</td><td class="num">' + t.j + '</td><td class="num">' + t.sg + "</td></tr>").join("") +
+      "</table>";
 
-    // Mais lidas
     document.getElementById("mais-lidas").innerHTML = D.noticias.slice().sort((a, b) => b.leituras - a.leituras).slice(0, 5)
       .map(n => '<li><a href="' + link(n) + '">' + esc(n.titulo) + "</a></li>").join("");
   </script>
