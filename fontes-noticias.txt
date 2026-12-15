@@ -1,0 +1,27 @@
+FONTES DE NOTÍCIAS DO VASCO
+==========================
+
+Escreva uma fonte por linha: o nome, uma barra | e o endereço do site.
+Pode ser a página inicial do site ou a página de notícias do Vasco dentro dele.
+Depois é só pedir ao Claude: "testa as fontes novas".
+
+O Claude testa cada endereço. Entram no site só as fontes que têm uma lista
+pública de notícias (o "feed" ou "RSS"). Sites que bloqueiam programas
+ficam de fora: esse bloqueio não é contornado.
+
+
+JÁ ESTÃO NO SITE
+----------------
+ge | https://ge.globo.com/futebol/times/vasco/
+SuperVasco | https://www.supervasco.com/
+CRVG (site oficial do clube) | https://crvascodagama.com/
+NETVASCO | https://www.netvasco.com.br/   (traz também o que sai no vasco.com.br)
+
+TESTADAS E QUE NÃO DERAM
+------------------------
+vasco.com.br | https://vasco.com.br/   (bloqueia programas e não tem lista pública)
+
+
+FONTES NOVAS (escreva aqui embaixo)
+-----------------------------------
+

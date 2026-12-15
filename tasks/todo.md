@@ -95,3 +95,13 @@ O que fazer:
 - [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
 - [x] Faixa preta do topo mais alta (90px no computador, 68px no celular) para a logo do site que vai entrar depois
 - [ ] Quando a logo chegar: colocar no lugar do nome escrito (PNG ou SVG, fundo transparente, que funcione sobre preto)
+
+## Decisão (15/12/2026): classificação na capa
+- [x] Fica uma tabela só, a do campeonato do próximo jogo, trocando sozinha. Abas por competição foram oferecidas e o Fabio preferiu não ter.
+
+## Plano 10: mais fontes de notícias (15/12/2026)
+- [x] fontes-noticias.txt: lista de fontes para o Fabio escrever endereços novos ("testa as fontes novas")
+- [x] NETVASCO entra pela lista pública dela (netvasco.com.br/news/rss.xml); traz também o que sai no vasco.com.br
+- [x] Google Notícias com site:vasco.com.br testado: só títulos genéricos e antigos, não serve
+- [x] Limite subiu de 80 para 200 notícias guardadas (hoje 162)
+- [x] Enviar ao GitHub com aprovação (aprovado em 15/12)

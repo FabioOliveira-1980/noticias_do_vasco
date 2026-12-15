@@ -1,4 +1,4 @@
-// Busca as listas públicas de notícias do Vasco (ge, SuperVasco e CRVG) e grava js/noticias.js.
+// Busca as listas públicas de notícias do Vasco (ge, SuperVasco, CRVG e NETVASCO) e grava js/noticias.js.
 // Guarda só título, linha fina (quando o portal manda), data, portal, link e o endereço da foto de capa
 // (a foto não é copiada: o site só aponta para ela, nos 3 destaques, com o nome do portal). O texto e as fotos
 // das matérias ficam nos portais: o site mostra a lista e leva o leitor para a matéria original.
@@ -7,11 +7,12 @@ const fs = require("fs");
 const path = require("path");
 
 const ARQUIVO = path.join(__dirname, "..", "js", "noticias.js");
-const MAXIMO = 80;
+const MAXIMO = 200;
 const FONTES = [
   { nome: "ge", url: "https://ge.globo.com/rss/ge/futebol/times/vasco/" },
   { nome: "SuperVasco", url: "https://www.supervasco.com/feed" },
-  { nome: "CRVG", url: "https://crvascodagama.com/feed/" }   // site oficial do clube (esportes olímpicos e comunicados)
+  { nome: "CRVG", url: "https://crvascodagama.com/feed/" },   // site oficial do clube (esportes olímpicos e comunicados)
+  { nome: "NETVASCO", url: "https://www.netvasco.com.br/news/rss.xml" }   // traz também o que sai no vasco.com.br
   // vasco.com.br (futebol/SAF) bloqueia programas e não tem lista pública: fica de fora
 ];
 
