@@ -186,7 +186,7 @@ img { max-width: 100%; display: block; }
 
 /* temporada (página Jogos): um jogo por linha */
 .temporada { margin-top: 2px; overflow-x: auto; }
-.jogo-linha { display: grid; grid-template-columns: 112px 230px 70px 112px minmax(240px, max-content); gap: 0 14px; width: max-content; min-width: 100%; padding: 3px 0; border-bottom: 1px solid #eee; font-size: .88rem; align-items: baseline; white-space: nowrap; }
+.jogo-linha { display: grid; grid-template-columns: 112px 230px 70px 112px minmax(240px, max-content); gap: 0 14px; width: max-content; min-width: 100%; padding: 3px 0; border-bottom: 1px solid #eee; font-size: .88rem; align-items: center; white-space: nowrap; }
 .jogo-linha.cab { font-size: .72rem; color: var(--cinza); border-bottom: 1px solid var(--linha); padding: 4px 0; }
 .jogo-linha.cab > div { font: .72rem Arial, sans-serif; color: var(--cinza); }
 .c-data { color: var(--cinza); font-size: .8rem; }
@@ -194,13 +194,20 @@ img { max-width: 100%; display: block; }
 .c-jogo .curto { display: none; }
 .c-placar { font-family: var(--cond); font-weight: 700; font-size: 1.1rem; text-align: center; }
 .c-placar small { font-family: Arial, sans-serif; font-size: .7rem; font-weight: 400; color: var(--cinza); margin-left: 4px; }
-.c-placar.rV { color: #1d6b34; }
-.c-placar.rD { color: var(--vermelho); }
+.c-placar small.pen { display: block; margin: 1px 0 0; line-height: 1.1; }
+/* linha inteira grifada em cor clara: vitória verde, derrota vermelha, empate amarela; letras pretas */
+.jogo-linha.rV { background: #c3e6ca; }
+.jogo-linha.rD { background: #f2c4c4; }
+.jogo-linha.rE { background: #f7e49e; }
+.jogo-linha.rV, .jogo-linha.rD, .jogo-linha.rE { border-bottom-color: #fff; }
+.jogo-linha.rV > div, .jogo-linha.rD > div, .jogo-linha.rE > div { color: #111; }
+.jogo-linha.rV .c-placar small, .jogo-linha.rD .c-placar small, .jogo-linha.rE .c-placar small { color: #333; }
+.jogo-linha > .c-data { padding-left: 6px; }
 .c-placar .branco { display: inline-block; width: 14px; border-bottom: 2px solid #bbb; height: .9em; vertical-align: -1px; }
 .c-comp { font-size: .82rem; }
 .c-gols { font-size: .8rem; color: #444; }
 .ao-vivo .c-placar small { color: var(--vermelho); font-weight: 700; text-transform: uppercase; }
-.jogo-linha:hover:not(.cab) { background: #fafafa; }
+.jogo-linha:hover:not(.cab) { filter: brightness(.97); }
 
 /* Campanha e Artilharia */
 .resumo { display: grid; gap: 20px 40px; margin-top: 30px; }
@@ -218,4 +225,5 @@ img { max-width: 100%; display: block; }
   .c-data .dia, .c-jogo .longo { display: none; }
   .c-jogo .curto { display: inline; }
   .c-placar small { font-size: .62rem; margin-left: 2px; }
+  .c-placar small.pen { margin-left: 0; }
 }

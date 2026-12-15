@@ -6,7 +6,7 @@
   <title>Jogos | Notícias do Vasco</title>
   <meta name="description" content="Calendário de jogos e resultados do Vasco.">
   <meta name="theme-color" content="#111111">
-  <link rel="stylesheet" href="css/estilo.css?v=9">
+  <link rel="stylesheet" href="css/estilo.css?v=12">
 </head>
 <body data-pagina="jogos">
   <div class="container pagina-titulo"><h1>Jogos</h1></div>
@@ -29,15 +29,15 @@
     <p class="aviso-exemplo">Jogos, placares e gols: ESPN.</p>
   </main>
 
-  <script src="js/dados.js?v=9"></script>
+  <script src="js/dados.js?v=12"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/brasileirao.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/carioca.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/copa-do-brasil.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/sul-americana.js"></script>
-  <script src="js/jogos.js?v=9"></script>
-  <script src="js/site.js?v=9"></script>
-  <script src="js/espn.js?v=9"></script>
-  <script src="js/temporada.js?v=9"></script>
+  <script src="js/jogos.js?v=12"></script>
+  <script src="js/site.js?v=12"></script>
+  <script src="js/espn.js?v=12"></script>
+  <script src="js/temporada.js?v=12"></script>
   <script>
     const { D, esc } = Site;
     const API = "https://site.api.espn.com/apis/site/v2/sports/soccer/all";
@@ -58,7 +58,10 @@
 
     // entra na lista: jogo já jogado, ou com data e hora confirmadas a partir da véspera (horário de Brasília)
     const diaSP = d => new Date(d).toLocaleDateString("en-CA", fuso);
-    const amanha = diaSP(Date.now() + 86400000);
+    // ?hoje=AAAA-MM-DD finge outra data (só para testar a virada de temporada)
+    const hojeTeste = new URLSearchParams(location.search).get("hoje");
+    const agora = hojeTeste ? new Date(hojeTeste + "T12:00:00-03:00").getTime() : Date.now();
+    const amanha = diaSP(agora + 86400000);
     const visivel = j => j.estado !== "pre" || (j.horaOk && diaSP(j.data) <= amanha);
 
     function linha(j) {
@@ -73,15 +76,15 @@
       let placar = '<span class="branco"></span> x <span class="branco"></span>', res = "";
       if (j.gols && j.gols[0] != null) {
         const [v, a] = j.gols;
-        placar = j.casa ? v + " x " + a : a + " x " + v;
-        if (j.pen) placar += '<small>pên. ' + (j.casa ? j.pen[0] + " x " + j.pen[1] : j.pen[1] + " x " + j.pen[0]) + "</small>";
         if (j.estado === "post") res = v > a ? "V" : v < a ? "D" : "E";
+        placar = '<span class="pl">' + (j.casa ? v + " x " + a : a + " x " + v) + "</span>";
+        if (j.pen) placar += '<small class="pen">pên. ' + (j.casa ? j.pen[0] + " x " + j.pen[1] : j.pen[1] + " x " + j.pen[0]) + "</small>";
       }
       const gols = (j.gm || []).map(g => esc(nomeCurto(g.n)) + " " + esc(g.m) + (g.t === "pen" ? " (pên.)" : g.t === "contra" ? " (contra)" : "")).join(", ");
-      return '<div class="jogo-linha' + (j.estado === "in" ? " ao-vivo" : "") + '">' +
+      return '<div class="jogo-linha' + (res ? " r" + res : "") + (j.estado === "in" ? " ao-vivo" : "") + '">' +
         '<div class="c-data">' + data + ' <span class="dia">' + dia + "</span> " + hora + "</div>" +
         '<div class="c-jogo">' + casa + " x " + fora + "</div>" +
-        '<div class="c-placar' + (res ? " r" + res : "") + '">' + placar + (j.estado === "in" ? "<small>ao vivo</small>" : "") + "</div>" +
+        '<div class="c-placar">' + placar + (j.estado === "in" ? "<small>ao vivo</small>" : "") + "</div>" +
         '<div class="c-comp">' + esc(j.comp) + "</div>" +
         '<div class="c-gols">' + gols + "</div></div>";
     }

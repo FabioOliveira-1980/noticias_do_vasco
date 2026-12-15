@@ -60,3 +60,10 @@ O que fazer:
 - [x] Campanha (jogos, V/E/D, aproveitamento, gols, médias, saldo) e Artilharia no final, com "Atualização: data do último jogo"
 - [x] Conferido com a imagem: Campanha igual; Artilharia soma 96 gols = gols pró (a imagem tinha 95, com 1 gol contra a menos)
 - [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
+
+## Plano 6: cores do placar e teste da virada para 2027 (15/12/2026)
+- [x] Pênaltis embaixo do placar (só essas linhas ficam mais altas)
+- [x] Linha inteira grifada em cor clara (verde, vermelho, amarelo), letras pretas
+- [x] jogos.html?hoje=AAAA-MM-DD finge outra data para testar
+- [x] Testado com ?hoje=2027-01-12: vira "Temporada 2027", Campanha e Artilharia zeradas; com jogos simulados, somam só 2027
+- [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
