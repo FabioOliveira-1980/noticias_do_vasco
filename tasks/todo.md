@@ -25,3 +25,11 @@ O que fazer:
 - [x] Comentários de código curtos
 - [x] Conferir celular (375 px) e computador, sem erros no console
 - [x] Mostrar antes/depois e só enviar ao GitHub com aprovação (aprovado em 15/12)
+
+## Plano 2: jogos de verdade (15/12/2026)
+- [x] Site oficial do Vasco (vasco.com.br): a API de jogos bloqueia robôs (captcha), não dá para ler
+- [x] Ler os jogos e a classificação do Competições Vasco 2027 publicado (CBF, FERJ, ge, ESPN), sem atualizador novo
+- [x] Escudos, pênaltis e "horário a definir"
+- [x] Tirar jogos e tabela de exemplo de js/dados.js
+- [x] Conferir celular e computador, sem erros
+- [x] Enviar ao GitHub com aprovação (aprovado em 15/12)

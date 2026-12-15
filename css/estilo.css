@@ -107,6 +107,8 @@ img { max-width: 100%; display: block; }
 .escudo { width: 40px; height: 40px; border: 2px solid var(--preto); display: grid; place-items: center; font-family: var(--cond); font-weight: 700; font-size: .95rem; }
 .escudo.nosso { background: var(--preto); color: #fff; }
 .placar { font-family: var(--cond); font-weight: 700; font-size: 2rem; }
+.penaltis { display: block; font-size: .8rem; color: var(--cinza); font-weight: 600; text-align: center; }
+.escudo-img { width: 40px; height: 40px; object-fit: contain; }
 .placar.vs { font-size: 1.2rem; color: var(--cinza); }
 .jogo-info { text-align: center; font-size: .8rem; color: var(--cinza); margin-top: 8px; }
 .jogo-info strong { color: var(--preto); }

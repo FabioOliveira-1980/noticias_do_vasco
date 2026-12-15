@@ -1,4 +1,5 @@
-// Conteúdo do site. Tudo aqui é de exemplo: troque pelas notícias, jogos e elenco reais.
+// Conteúdo do site. Notícias e elenco ainda são de exemplo: troque pelos reais.
+// Os jogos e a classificação vêm sozinhos do site Competições Vasco 2027 (js/jogos.js).
 // imagem / foto: caminho opcional (ex.: "img/treino.jpg"). Datas: AAAA-MM-DD; jogos: AAAA-MM-DDTHH:MM.
 window.DADOS = {
   clube: {
@@ -123,23 +124,6 @@ window.DADOS = {
     }
   ],
 
-  jogos: [
-    { data: "2026-12-17T21:30", competicao: "Amistoso", casa: true,  adversario: "União AC", sigla: "UNI", local: "São Januário", transmissao: "Canal do clube" },
-    { data: "2027-01-18T16:00", competicao: "Estadual", casa: false, adversario: "Atlético Serrano", sigla: "ATS", local: "Estádio Municipal", transmissao: "TV aberta" },
-    { data: "2027-01-22T19:00", competicao: "Estadual", casa: true,  adversario: "Esporte Clube Litoral", sigla: "ECL", local: "São Januário", transmissao: "Streaming" },
-    { data: "2026-12-13T18:30", competicao: "Brasileiro", casa: true,  adversario: "Rival FC", sigla: "RIV", local: "São Januário", gols: [2, 1] },
-    { data: "2026-12-06T16:00", competicao: "Brasileiro", casa: false, adversario: "Sport Norte", sigla: "SPN", local: "Arena Norte", gols: [1, 1] },
-    { data: "2026-11-29T21:00", competicao: "Brasileiro", casa: true,  adversario: "Grêmio Central", sigla: "GRC", local: "São Januário", gols: [3, 0] },
-    { data: "2026-11-22T16:00", competicao: "Brasileiro", casa: false, adversario: "Paulista EC", sigla: "PEC", local: "Estádio do Vale", gols: [0, 2] }
-  ],
-
-  tabela: [
-    { pos: 4, time: "Atlético Serrano", pts: 58, j: 37, sg: 14 },
-    { pos: 5, time: "Grêmio Central", pts: 56, j: 37, sg: 9 },
-    { pos: 6, time: "Vasco", pts: 55, j: 37, sg: 8, nosso: true },
-    { pos: 7, time: "Rival FC", pts: 53, j: 37, sg: 4 },
-    { pos: 8, time: "Sport Norte", pts: 51, j: 37, sg: 2 }
-  ],
 
   elenco: [
     { nome: "Goleiro Exemplo", numero: 1, posicao: "Goleiros" },
