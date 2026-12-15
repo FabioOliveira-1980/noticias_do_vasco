@@ -67,3 +67,10 @@ O que fazer:
 - [x] jogos.html?hoje=AAAA-MM-DD finge outra data para testar
 - [x] Testado com ?hoje=2027-01-12: vira "Temporada 2027", Campanha e Artilharia zeradas; com jogos simulados, somam só 2027
 - [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
+
+## Plano 7: menu Competições na página Jogos (15/12/2026)
+- [x] À direita do título, "Competições 2026" com Carioca, Brasileirão, Copa do Brasil e Sul-Americana (só as que o Vasco jogou no ano)
+- [x] Escolher uma filtra a lista, a Campanha e a Artilharia; o título vira "Copa do Brasil 2026"; "Todas" volta
+- [x] Cada competição tem endereço próprio: jogos.html#carioca, #brasileirao, #copa-do-brasil, #sul-americana
+- [x] Conferido: 9 + 38 + 8 + 14 = 69 jogos e 11 + 52 + 12 + 21 = 96 gols, igual à temporada toda
+- [x] Enviar ao GitHub com aprovação (aprovado em 15/12)

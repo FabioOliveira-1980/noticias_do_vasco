@@ -209,6 +209,16 @@ img { max-width: 100%; display: block; }
 .ao-vivo .c-placar small { color: var(--vermelho); font-weight: 700; text-transform: uppercase; }
 .jogo-linha:hover:not(.cab) { filter: brightness(.97); }
 
+/* menu Competições ao lado do título da temporada */
+.titulo-comp { align-items: flex-end; flex-wrap: wrap; gap: 4px 20px; padding-bottom: 6px; }
+.competicoes { text-align: right; }
+.competicoes-nome { display: block; font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 1rem; }
+.competicoes-opcoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; }
+.secao-titulo .competicoes-opcoes a { font-size: .85rem; color: var(--preto); padding-bottom: 1px; border-bottom: 2px solid transparent; }
+.secao-titulo .competicoes-opcoes a:hover { border-bottom-color: #bbb; }
+.secao-titulo .competicoes-opcoes a.ativo { border-bottom-color: var(--vermelho); font-weight: 700; }
+@media (max-width: 699px) { .competicoes { text-align: left; width: 100%; } .competicoes-opcoes { justify-content: flex-start; } }
+
 /* Campanha e Artilharia */
 .resumo { display: grid; gap: 20px 40px; margin-top: 30px; }
 @media (min-width: 700px) { .resumo { grid-template-columns: 1fr 1fr; } }

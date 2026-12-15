@@ -12,3 +12,7 @@
 - **ESPN: gol contra vem no time que ganhou o gol** (`keyEvents`, tipo "Own Goal", `team` = quem se beneficiou). Gols do Vasco = eventos com `team.id` 3454, sem `shootout`. O primeiro participante é o autor; o segundo é quem deu o passe.
 - **ESPN marca data provisória com `timeValid: false`** (Carioca 2027 sem horário da FERJ). Jogo assim não entra na lista da temporada.
 - **ESPN guarda a hora em UTC**: mostre sempre com `timeZone: "America/Sao_Paulo"` (jogo de 21h30 vem como 00h30 do dia seguinte).
+
+## Script de edição que falha não pode subir o ?v=
+- Um script falhou no meio, mas o comando seguinte subiu o ?v= mesmo assim. O navegador guardou o CSS antigo com o número novo.
+- Regra: só subir o ?v= depois que a edição der certo (encadear com &&), e conferir no navegador se o estilo novo carregou.

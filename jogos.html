@@ -6,13 +6,19 @@
   <title>Jogos | Notícias do Vasco</title>
   <meta name="description" content="Calendário de jogos e resultados do Vasco.">
   <meta name="theme-color" content="#111111">
-  <link rel="stylesheet" href="css/estilo.css?v=12">
+  <link rel="stylesheet" href="css/estilo.css?v=14">
 </head>
 <body data-pagina="jogos">
   <div class="container pagina-titulo"><h1>Jogos</h1></div>
 
   <main class="container secao">
-    <div class="secao-titulo"><h2 id="titulo-temporada">Temporada</h2></div>
+    <div class="secao-titulo titulo-comp">
+      <h2 id="titulo-temporada">Temporada</h2>
+      <nav class="competicoes" aria-label="Competições">
+        <span class="competicoes-nome" id="competicoes-nome">Competições</span>
+        <div class="competicoes-opcoes" id="competicoes-opcoes"></div>
+      </nav>
+    </div>
     <div class="temporada" id="lista-jogos"><p class="vazio">Carregando os jogos…</p></div>
 
     <div class="resumo">
@@ -29,15 +35,15 @@
     <p class="aviso-exemplo">Jogos, placares e gols: ESPN.</p>
   </main>
 
-  <script src="js/dados.js?v=12"></script>
+  <script src="js/dados.js?v=14"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/brasileirao.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/carioca.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/copa-do-brasil.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/sul-americana.js"></script>
-  <script src="js/jogos.js?v=12"></script>
-  <script src="js/site.js?v=12"></script>
-  <script src="js/espn.js?v=12"></script>
-  <script src="js/temporada.js?v=12"></script>
+  <script src="js/jogos.js?v=14"></script>
+  <script src="js/site.js?v=14"></script>
+  <script src="js/espn.js?v=14"></script>
+  <script src="js/temporada.js?v=14"></script>
   <script>
     const { D, esc } = Site;
     const API = "https://site.api.espn.com/apis/site/v2/sports/soccer/all";
@@ -94,8 +100,18 @@
       // só uma temporada: a mais nova que já tem jogo jogado ou com data e hora confirmadas
       const anos = [...new Set(todos.map(anoDe))].sort();
       ano = anos[anos.length - 1];
-      document.getElementById("titulo-temporada").textContent = ano ? "Temporada " + ano : "Temporada";
-      const lista = todos.filter(j => anoDe(j) === ano);
+      const daTemporada = todos.filter(j => anoDe(j) === ano);
+
+      // menu Competições: só as que o Vasco jogou na temporada mostrada, nesta ordem
+      const ordem = ["Carioca", "Brasileirão", "Copa do Brasil", "Sul-Americana"];
+      const comps = [...new Set(daTemporada.map(j => j.comp))].sort((a, b) => (ordem.indexOf(a) + 1 || 99) - (ordem.indexOf(b) + 1 || 99));
+      const escolhida = comps.find(c => slug(c) === location.hash.slice(1)) || "";
+      document.getElementById("competicoes-nome").textContent = "Competições " + (ano || "");
+      document.getElementById("competicoes-opcoes").innerHTML =
+        (escolhida ? '<a href="#">Todas</a>' : "") +
+        comps.map(c => '<a href="#' + slug(c) + '"' + (c === escolhida ? ' class="ativo" aria-current="true"' : "") + ">" + esc(c) + "</a>").join("");
+      document.getElementById("titulo-temporada").textContent = escolhida ? escolhida + " " + ano : ano ? "Temporada " + ano : "Temporada";
+      const lista = escolhida ? daTemporada.filter(j => j.comp === escolhida) : daTemporada;
       document.getElementById("lista-jogos").innerHTML = lista.length
         ? '<div class="jogo-linha cab"><div class="c-data">Data</div><div class="c-jogo">Jogo</div><div class="c-placar">Placar</div><div class="c-comp">Competição</div><div class="c-gols">Gols do Vasco</div></div>' + lista.map(linha).join("")
         : '<p class="vazio">Nenhum jogo com data e hora confirmadas.</p>';
@@ -131,6 +147,9 @@
       document.getElementById("atualizacao").textContent = ult ? "Atualização: " + new Date(ult.data).toLocaleDateString("pt-BR", fuso) : "";
     }
 
+    // endereço da competição: jogos.html#carioca, #brasileirao, #copa-do-brasil, #sul-americana
+    function slug(c) { return c.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-"); }
+    addEventListener("hashchange", render);
     render();
 
     // atualiza com a ESPN na hora: placares, jogos novos e gols que ainda não estão no arquivo
