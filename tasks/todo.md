@@ -33,3 +33,10 @@ O que fazer:
 - [x] Tirar jogos e tabela de exemplo de js/dados.js
 - [x] Conferir celular e computador, sem erros
 - [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
+
+## Plano 3: elenco real (15/12/2026)
+- [x] vasco.com.br/elenco: a API (`/api/owner/297/squads`) também bloqueia robôs (403), não dá para ler sozinho
+- [x] Copiar uma vez nomes, números e posições do profissional masculino (34 jogadores), sem fotos
+- [x] Posições como no site oficial: goleiros, laterais, zagueiros, volantes, meias, atacantes
+- [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
+- [ ] Atualizar o elenco quando houver contratação ou saída (pedir ao Claude)
