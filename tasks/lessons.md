@@ -9,3 +9,6 @@
 - **No Competições, o nome do Vasco muda conforme a fonte** ("Vasco da Gama Saf", "Vasco da Gama", "Vasco"): ache o Vasco por `/vasco/i`, nunca pelo nome exato ou pelo id.
 - **Jogo sem data no Competições vem com `data: ""`** (Carioca com "data a definir"): o site montava "undefined-undefined" e o jogo sumia de "Próximos". Teste sempre com os dados publicados, não só com o primeiro jogo; jogos sem data entram no fim, na ordem da rodada.
 - **Elenco: fica a lista do site oficial do Vasco, separada por posição** (decisão do Fabio em 15/12/2026). A ESPN (`site.api.espn.com/.../teams/3454/roster`) atualiza sozinha, mas traz 58 nomes com a base, posições genéricas e nomes formais; foi recusada. Atualizar o elenco quando ele pedir, conferindo vasco.com.br/elenco/profissional-masculino.
+- **ESPN: gol contra vem no time que ganhou o gol** (`keyEvents`, tipo "Own Goal", `team` = quem se beneficiou). Gols do Vasco = eventos com `team.id` 3454, sem `shootout`. O primeiro participante é o autor; o segundo é quem deu o passe.
+- **ESPN marca data provisória com `timeValid: false`** (Carioca 2027 sem horário da FERJ). Jogo assim não entra na lista da temporada.
+- **ESPN guarda a hora em UTC**: mostre sempre com `timeZone: "America/Sao_Paulo"` (jogo de 21h30 vem como 00h30 do dia seguinte).

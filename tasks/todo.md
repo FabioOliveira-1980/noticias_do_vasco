@@ -40,3 +40,15 @@ O que fazer:
 - [x] Posições como no site oficial: goleiros, laterais, zagueiros, volantes, meias, atacantes
 - [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
 - [ ] Atualizar o elenco quando houver contratação ou saída (pedir ao Claude)
+
+## Plano 4: lista da temporada com placar e gols (15/12/2026)
+- [x] Fonte: ESPN (agenda do time 3454 + resumo de cada jogo); vasco.com.br bloqueia robôs
+- [x] scripts/gerar-temporada.js grava js/temporada.js (jogos + gols), reaproveitando gols já baixados
+- [x] GitHub Actions roda a cada 3 horas; a página também busca a ESPN na hora
+- [x] Página Jogos: data, jogo, placar (em branco se não jogou), competição, gols do Vasco
+- [x] Só UMA temporada (pedido do Fabio): 2027 quando tiver jogo confirmado ou jogado; até lá, 2026
+- [x] Jogo ainda não jogado só aparece a partir da véspera (dia anterior, horário de Brasília) e com hora confirmada (pedido do Fabio)
+- [x] Só entra jogo jogado ou com data e hora confirmadas (timeValid da ESPN)
+- [x] Conferido: em todos os jogos o número de autores bate com os gols do Vasco
+- [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
+- [ ] Conferir se o GitHub Actions rodou (aba Actions do repositório)
