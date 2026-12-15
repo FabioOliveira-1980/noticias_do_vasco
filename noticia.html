@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Notícias do Vasco</title>
   <meta name="theme-color" content="#111111">
-  <link rel="stylesheet" href="css/estilo.css?v=23">
+  <link rel="stylesheet" href="css/estilo.css?v=24">
 </head>
 <body data-pagina="noticias">
   <main class="container">
@@ -14,52 +14,59 @@
       <article class="materia" id="materia"></article>
       <aside>
         <div class="painel">
-          <div class="painel-cab">Leia também</div>
-          <div class="painel-corpo"><ol class="ranking" id="relacionadas"></ol></div>
+          <div class="painel-cab" id="mais-titulo">Mais notícias</div>
+          <div class="painel-corpo" id="mais"></div>
         </div>
       </aside>
     </div>
   </main>
 
-  <script src="js/dados.js?v=23"></script>
+  <script src="js/dados.js?v=24"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/brasileirao.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/carioca.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/copa-do-brasil.js"></script>
   <script src="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/dados/sul-americana.js"></script>
-  <script src="js/jogos.js?v=23"></script>
-  <script src="js/site.js?v=23"></script>
+  <script src="js/jogos.js?v=24"></script>
+  <script src="js/site.js?v=24"></script>
+  <script src="js/noticias.js?v=24"></script>
+  <script src="js/notas.js?v=24"></script>
   <script>
-    const { D, esc, capa, dataCurta, noticiasOrdenadas } = Site;
+    const { D, esc, notas, portais, listaPorDia, nomeDoDia, horaSP, diaSP } = Site;
     const id = new URLSearchParams(location.search).get("id");
-    const n = D.noticias.find(x => x.id === id);
+    const n = notas().find(x => x.id === id);
     const el = document.getElementById("materia");
 
     if (!n) {
       el.innerHTML = '<div class="vazio"><h1>Notícia não encontrada</h1><p><a class="botao" href="noticias.html">Ver todas as notícias</a></p></div>';
     } else {
-      document.title = n.titulo + " | " + D.clube.nome;
-      const corpo = n.corpo.map(p => p.startsWith("> ") ? "<blockquote>" + esc(p.slice(2)) + "</blockquote>" : "<p>" + esc(p) + "</p>").join("");
-      const minutos = Math.max(1, Math.round(n.corpo.join(" ").split(/\s+/).length / 200));
+      document.title = n.t + " | " + D.clube.nome;
+      const item = portais().find(x => x.l === n.liga) || {};
+      const d = new Date(n.d);
+      const quando = d.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) + " - " +
+        d.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "short" }).replace(".", "").slice(0, 3).toUpperCase() + " - " + horaSP(n.d);
       el.innerHTML =
-        '<a class="tag" href="noticias.html?cat=' + encodeURIComponent(n.categoria) + '">' + esc(n.categoria) + "</a>" +
-        "<h1>" + esc(n.titulo) + "</h1>" +
-        '<p class="linha-fina">' + esc(n.resumo) + "</p>" +
-        '<div class="meta">Por <strong>' + esc(n.autor) + "</strong> · " + dataCurta(n.data) + " · " + minutos + " min de leitura</div>" +
-        capa(n) +
-        '<div class="corpo">' + corpo + "</div>" +
+        "<h1>" + esc(n.t) + "</h1>" +
+        (n.r ? '<p class="linha-fina">' + esc(n.r) + "</p>" : "") +
+        '<div class="meta">' + quando + "</div>" +
+        (item.i ? '<figure class="foto"><div class="capa"><img src="' + esc(item.i) + '" alt="" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"></div><figcaption>Foto: reprodução/' + esc(item.f) + "</figcaption></figure>" : "") +
+        '<div class="corpo">' + n.texto.map(p => "<p>" + esc(p) + "</p>").join("") + "</div>" +
+        '<p class="fonte-nota"><strong>Fonte: ' + esc(n.fonte.nome) + "</strong>" + (n.info ? " · com informações de " + n.info.map(esc).join(", ") : "") +
+        '<br><a href="' + esc(n.fonte.link) + '" target="_blank" rel="noopener">Leia a matéria original no ' + esc(n.fonte.nome) + " →</a></p>" +
         '<div class="compartilhar"><button id="btn-compartilhar">Compartilhar</button><button id="btn-copiar">Copiar link</button></div>';
 
       document.getElementById("btn-copiar").onclick = e => {
         navigator.clipboard.writeText(location.href).then(() => { e.target.textContent = "Link copiado!"; });
       };
       document.getElementById("btn-compartilhar").onclick = () => {
-        if (navigator.share) navigator.share({ title: n.titulo, url: location.href });
-        else window.open("https://wa.me/?text=" + encodeURIComponent(n.titulo + " " + location.href), "_blank");
+        if (navigator.share) navigator.share({ title: n.t, url: location.href });
+        else window.open("https://wa.me/?text=" + encodeURIComponent(n.t + " " + location.href), "_blank");
       };
-    }
 
-    const rel = noticiasOrdenadas().filter(x => x !== n).sort((a, b) => (b.categoria === (n && n.categoria)) - (a.categoria === (n && n.categoria))).slice(0, 4);
-    document.getElementById("relacionadas").innerHTML = rel.map(x => '<li><a href="noticia.html?id=' + encodeURIComponent(x.id) + '">' + esc(x.titulo) + "</a></li>").join("");
+      // ao lado: as outras notícias do mesmo dia, como no NETVASCO
+      const mesmoDia = portais().filter(x => x.l !== n.liga && diaSP(x.d) === diaSP(n.d)).slice(0, 15);
+      document.getElementById("mais-titulo").textContent = "Mais notícias de " + nomeDoDia(n.d).toLowerCase().replace(/^(hoje|ontem)$/, m => m);
+      document.getElementById("mais").innerHTML = listaPorDia(mesmoDia).replace(/<h3 class="dia-noticias">.*?<\/h3>/, "") || '<p class="meta">Nenhuma outra notícia nesse dia.</p>';
+    }
   </script>
 </body>
 </html>

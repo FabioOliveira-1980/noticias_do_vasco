@@ -146,7 +146,12 @@ img { max-width: 100%; display: block; }
 .materia h1 { font-family: var(--cond); font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.05; margin: 6px 0 10px; }
 .materia .linha-fina { font-size: 1.1rem; color: #444; margin-bottom: 12px; }
 .materia .meta { padding: 8px 0; border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); margin-bottom: 18px; }
-.materia .capa { margin-bottom: 20px; }
+.materia .capa { margin-bottom: 4px; }
+.materia .foto { margin-bottom: 20px; }
+.materia figcaption { font-size: .75rem; color: var(--cinza); }
+.fonte-nota { font-size: .92rem; border-top: 1px solid var(--linha); padding-top: 12px; margin-top: 8px; line-height: 1.6; }
+.fonte-nota a { color: var(--vermelho); }
+.fonte-nota a:hover { text-decoration: underline; }
 .materia .corpo p { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; line-height: 1.7; margin-bottom: 1em; }
 .materia .corpo blockquote { border-left: 3px solid var(--vermelho); padding-left: 14px; margin: 1.3em 0; font-family: Georgia, serif; font-style: italic; font-size: 1.15rem; }
 .compartilhar { display: flex; gap: 8px; margin-top: 18px; }

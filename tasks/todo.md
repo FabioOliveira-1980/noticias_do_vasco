@@ -105,3 +105,12 @@ O que fazer:
 - [x] Google Notícias com site:vasco.com.br testado: só títulos genéricos e antigos, não serve
 - [x] Limite subiu de 80 para 200 notícias guardadas (hoje 162)
 - [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
+
+## Plano 11: notas próprias no estilo NETVASCO (15/12/2026)
+- [x] js/notas.js: notas escritas com palavras próprias a partir dos fatos, com fonte, "com informações de" e link da matéria original
+- [x] noticia.html virou a página da nota: título, linha fina, "14/12/2026 - SEG - 15:08", foto (reprodução do portal), texto, fonte e, ao lado, "Mais notícias" do mesmo dia
+- [x] Na capa e na página Notícias, a notícia que tem nota mostra o título da nota e abre dentro do site; as outras abrem no portal
+- [x] Primeiras 4 notas: Cuiabano, Mosquera/Kaio César, estreia em Manaus, obras em São Januário
+- [x] Notícias de exemplo antigas removidas de js/dados.js
+- [x] Enviar ao GitHub com aprovação (aprovado em 15/12)
+- [ ] Rotina: quando o Fabio pedir "faz as notas de hoje", escolher as mais importantes, ler os fatos e escrever em js/notas.js

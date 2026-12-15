@@ -20,3 +20,8 @@
 
 ## Pedido do Fabio vale para o site todo
 - Ele pediu "sem a fonte" e eu tirei só da lista, deixando nos destaques. Quando ele pede para tirar algo, tirar de todos os lugares onde aparece, ou perguntar se é só num lugar.
+
+## Notícias: nunca copiar o texto dos portais (decisão de 15/12/2026)
+- O Fabio quer o site parecido com o NETVASCO, que republica matérias inteiras. Isso não se faz: nem copiar, nem "trocar as palavras" do texto de outro portal.
+- O que se faz: nota curta escrita do zero com os fatos, crédito ("segundo o ge"), "com informações de" e link para a matéria original. Ficam em js/notas.js.
+- Texto completo de um portal só entra com autorização escrita dele.

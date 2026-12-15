@@ -25,25 +25,20 @@
     const h = jogo.horaDefinida === false ? "horário a definir" : d.getHours() + "h" + (d.getMinutes() ? String(d.getMinutes()).padStart(2, "0") : "");
     return dias[d.getDay()] + ", " + d.getDate() + " " + meses[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "") + ", " + h;
   }
-  function tempoAtras(iso) {
-    const dd = Math.floor((Date.now() - new Date(iso + "T12:00")) / 86400000);
-    if (dd <= 0) return "hoje";
-    if (dd === 1) return "ontem";
-    if (dd < 7) return "há " + dd + " dias";
-    return dataCurta(iso);
-  }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
-  function capa(n) {
-    return '<div class="capa">' + (n.imagem ? '<img src="' + esc(n.imagem) + '" alt="" loading="lazy">' : "") + "</div>";
-  }
-  const noticiasOrdenadas = () => D.noticias.slice().sort((a, b) => b.data.localeCompare(a.data));
-
   // notícias dos portais (js/noticias.js): a lista leva para a matéria original, em outra aba
   const fusoSP = { timeZone: "America/Sao_Paulo" };
-  const portais = () => (window.NOTICIAS ? NOTICIAS.itens : []);
-  const abrir = n => ' href="' + esc(n.l) + '" target="_blank" rel="noopener"';
+  // notícia que tem nota escrita no site (js/notas.js): mostra o título da nota e abre dentro do site
+  const notas = () => (window.NOTAS || []);
+  const portais = () => (window.NOTICIAS ? NOTICIAS.itens : []).map(n => {
+    const nota = notas().find(x => x.liga === n.l);
+    return nota ? { ...n, t: nota.t, r: nota.r, nota: nota.id } : n;
+  });
+  const abrir = n => n.nota
+    ? ' href="noticia.html?id=' + encodeURIComponent(n.nota) + '"'
+    : ' href="' + esc(n.l) + '" target="_blank" rel="noopener"';
   function quando(iso) {
     const min = Math.round((Date.now() - new Date(iso)) / 60000);
     if (min < 60) return "há " + Math.max(min, 1) + " min";
@@ -59,6 +54,7 @@
     const t = new Date(iso).toLocaleDateString("pt-BR", { ...fusoSP, weekday: "long", day: "numeric", month: "long" });
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
+  const horaSP = iso => new Date(iso).toLocaleTimeString("pt-BR", { ...fusoSP, hour: "2-digit", minute: "2-digit" });
   function listaPorDia(itens) {
     const grupos = [];
     for (const n of itens) {
@@ -67,7 +63,7 @@
       grupos[grupos.length - 1].itens.push(n);
     }
     return grupos.map(g => '<h3 class="dia-noticias">' + g.nome + '</h3><ul class="lista-noticias">' + g.itens.map(n =>
-      '<li><a' + abrir(n) + '><span class="nl-hora">' + new Date(n.d).toLocaleTimeString("pt-BR", { ...fusoSP, hour: "2-digit", minute: "2-digit" }) +
+      '<li><a' + abrir(n) + '><span class="nl-hora">' + horaSP(n.d) +
       '</span><span class="nl-titulo">' + esc(n.t) + "</span></a></li>").join("") + "</ul>").join("");
   }
   // jogos sem data ficam no fim, na ordem das rodadas
@@ -143,5 +139,5 @@
     if (corpo && !(D.tabela || []).length) corpo.innerHTML = '<p class="meta">Classificação indisponível no momento.</p>';
   });
 
-  window.Site = { D, esc, capa, dataCurta, dataJogo, tempoAtras, noticiasOrdenadas, portais, abrir, quando, listaPorDia, proximos, realizados, partidaHTML, resultado, confronto };
+  window.Site = { D, esc, dataCurta, dataJogo, notas, portais, abrir, quando, listaPorDia, nomeDoDia, horaSP, diaSP, proximos, realizados, partidaHTML, resultado, confronto };
 })();
