@@ -7,3 +7,4 @@
 - **GitHub Pages guarda CSS/JS no navegador por 10 min**: depois de publicar, quem já tinha aberto o site viu o HTML novo com o CSS e o JS velhos (página quebrada). Ao mudar CSS ou JS, aumente o número em `?v=` nos links dos arquivos (todas as páginas).
 - **vasco.com.br bloqueia leitura automática** (GoCache com captcha, HTTP 403 na API `fancontentapi-vasco.vasco.com.br/api/Football/matches`). Não contornar. Os jogos vêm do Competições Vasco 2027 publicado (`dados/*.js` no github.io), que já junta CBF, FERJ, ge e ESPN.
 - **No Competições, o nome do Vasco muda conforme a fonte** ("Vasco da Gama Saf", "Vasco da Gama", "Vasco"): ache o Vasco por `/vasco/i`, nunca pelo nome exato ou pelo id.
+- **Jogo sem data no Competições vem com `data: ""`** (Carioca com "data a definir"): o site montava "undefined-undefined" e o jogo sumia de "Próximos". Teste sempre com os dados publicados, não só com o primeiro jogo; jogos sem data entram no fim, na ordem da rodada.

@@ -20,6 +20,7 @@
   // recebe o jogo (ou só a data); sem horário confirmado mostra "horário a definir"
   function dataJogo(j) {
     const jogo = typeof j === "string" ? { data: j, horaDefinida: true } : j;
+    if (!jogo.data) return (jogo.rodada ? jogo.rodada + ", " : "") + "data a definir";
     const d = new Date(jogo.data);
     const h = jogo.horaDefinida === false ? "horário a definir" : d.getHours() + "h" + (d.getMinutes() ? String(d.getMinutes()).padStart(2, "0") : "");
     return dias[d.getDay()] + ", " + d.getDate() + " " + meses[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "") + ", " + h;
@@ -38,8 +39,10 @@
     return '<div class="capa">' + (n.imagem ? '<img src="' + esc(n.imagem) + '" alt="" loading="lazy">' : "") + "</div>";
   }
   const noticiasOrdenadas = () => D.noticias.slice().sort((a, b) => b.data.localeCompare(a.data));
-  const proximos = () => D.jogos.filter(j => !j.gols && new Date(j.data) > new Date()).sort((a, b) => a.data.localeCompare(b.data));
-  const realizados = () => D.jogos.filter(j => j.gols).sort((a, b) => b.data.localeCompare(a.data));
+  // jogos sem data ficam no fim, na ordem das rodadas
+  const proximos = () => D.jogos.filter(j => !j.gols && (!j.data || new Date(j.data) > new Date()))
+    .sort((a, b) => (a.data || "9999").localeCompare(b.data || "9999") || (parseInt(a.rodada) || 0) - (parseInt(b.rodada) || 0));
+  const realizados = () => D.jogos.filter(j => j.gols && j.data).sort((a, b) => b.data.localeCompare(a.data));
   const confronto = j => j.casa ? "Vasco x " + j.adversario : j.adversario + " x Vasco";
 
   const escudoHTML = (img, txt, cls) => img

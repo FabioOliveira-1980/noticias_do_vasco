@@ -23,10 +23,12 @@
         vistos.add(j.id);
         const nos = casa ? j.mandante : j.visitante;
         const eles = casa ? j.visitante : j.mandante;
-        const [dia, mes, ano] = j.data.split("/");
+        const temData = /^\d{2}\/\d{2}\/\d{4}$/.test((j.data || "").trim());
+        const [dia, mes, ano] = temData ? j.data.trim().split("/") : [];
         jogos.push({
-          data: ano + "-" + mes + "-" + dia + "T" + (j.hora || "12:00"),
+          data: temData ? ano + "-" + mes + "-" + dia + "T" + (j.hora || "12:00") : null,
           horaDefinida: !!j.hora,
+          rodada: j.rotulo || (j.rodada ? j.rodada + "ª rodada" : ""),
           competicao: fase.tipo === "mata-mata" ? nomeCamp + ", " + fase.nome : nomeCamp,
           casa,
           adversario: eles.nome,
@@ -45,7 +47,7 @@
 
   // Classificação: campeonato do próximo jogo (ou do último), grupo do Vasco, 2 acima e 2 abaixo
   const agora = new Date();
-  const prox = jogos.filter(j => !j.gols && new Date(j.data) > agora).sort((a, b) => a.data.localeCompare(b.data))[0];
+  const prox = jogos.filter(j => !j.gols && j.data && new Date(j.data) > agora).sort((a, b) => a.data.localeCompare(b.data))[0];
   const ult = jogos.filter(j => j.gols).sort((a, b) => b.data.localeCompare(a.data))[0];
   D.tabela = [];
   for (const ref of [prox, ult]) {
