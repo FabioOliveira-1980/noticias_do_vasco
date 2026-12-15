@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notícias do Vasco — Notícias</title>
+  <meta name="description" content="Todas as notícias do Vasco por editoria.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body data-pagina="noticias">
+  <div class="pagina-titulo"><div class="container">
+    <h1>Notícias</h1>
+    <p>Tudo sobre o Gigante da Colina, por editoria.</p>
+  </div></div>
+
+  <main class="container secao">
+    <input class="busca" type="search" id="busca" placeholder="Buscar notícia…" aria-label="Buscar notícia">
+    <div class="filtros" id="filtros" role="tablist" aria-label="Editorias"></div>
+    <div class="lista" id="lista"></div>
+  </main>
+
+  <script src="js/dados.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    const { D, esc, capa, tempoAtras, noticiasOrdenadas } = Site;
+    const params = new URLSearchParams(location.search);
+    let cat = params.get("cat") || "Todas";
+    const busca = document.getElementById("busca");
+
+    function chips() {
+      document.getElementById("filtros").innerHTML = ["Todas", ...D.categorias].map(c =>
+        '<button class="chip' + (c === cat ? " ativo" : "") + '" role="tab" aria-selected="' + (c === cat) + '" data-cat="' + esc(c) + '">' + esc(c) + "</button>"
+      ).join("");
+    }
+    function lista() {
+      const q = busca.value.trim().toLowerCase();
+      const itens = noticiasOrdenadas().filter(n =>
+        (cat === "Todas" || n.categoria === cat) &&
+        (!q || (n.titulo + " " + n.resumo).toLowerCase().includes(q))
+      );
+      document.getElementById("lista").innerHTML = itens.length
+        ? itens.map(n =>
+            '<a class="card" href="noticia.html?id=' + encodeURIComponent(n.id) + '">' + capa(n) +
+            '<div><span class="tag">' + esc(n.categoria) + "</span><h3>" + esc(n.titulo) + "</h3><p>" + esc(n.resumo) + '</p><span class="meta">' + tempoAtras(n.data) + " · " + esc(n.autor) + "</span></div></a>"
+          ).join("")
+        : '<div class="vazio">Nenhuma notícia encontrada.</div>';
+    }
+    document.getElementById("filtros").addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      cat = b.dataset.cat;
+      history.replaceState(null, "", cat === "Todas" ? "noticias.html" : "noticias.html?cat=" + encodeURIComponent(cat));
+      chips(); lista();
+    });
+    busca.addEventListener("input", lista);
+    chips(); lista();
+  </script>
+</body>
+</html>

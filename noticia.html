@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notícias do Vasco</title>
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body data-pagina="noticias">
+  <main class="container">
+    <a class="voltar" href="noticias.html">← Todas as notícias</a>
+    <div class="grade-principal">
+      <article class="materia" id="materia"></article>
+      <aside>
+        <div class="painel">
+          <div class="painel-cab">Leia também</div>
+          <div class="painel-corpo"><ol class="ranking" id="relacionadas"></ol></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/dados.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    const { D, esc, capa, dataCurta, noticiasOrdenadas } = Site;
+    const id = new URLSearchParams(location.search).get("id");
+    const n = D.noticias.find(x => x.id === id);
+    const el = document.getElementById("materia");
+
+    if (!n) {
+      el.innerHTML = '<div class="vazio"><h1>Notícia não encontrada</h1><p><a class="botao" href="noticias.html">Ver todas as notícias</a></p></div>';
+    } else {
+      document.title = n.titulo + " — " + D.clube.nome;
+      const corpo = n.corpo.map(p => p.startsWith("> ") ? "<blockquote>" + esc(p.slice(2)) + "</blockquote>" : "<p>" + esc(p) + "</p>").join("");
+      const minutos = Math.max(1, Math.round(n.corpo.join(" ").split(/\s+/).length / 200));
+      el.innerHTML =
+        '<a class="tag tag-solida" href="noticias.html?cat=' + encodeURIComponent(n.categoria) + '">' + esc(n.categoria) + "</a>" +
+        "<h1>" + esc(n.titulo) + "</h1>" +
+        '<p class="linha-fina">' + esc(n.resumo) + "</p>" +
+        '<div class="meta"><span>Por <strong>' + esc(n.autor) + "</strong></span><span>" + dataCurta(n.data) + "</span><span>" + minutos + " min de leitura</span></div>" +
+        capa(n) +
+        '<div class="corpo">' + corpo + "</div>" +
+        '<div class="compartilhar"><button id="btn-compartilhar">Compartilhar</button><button id="btn-copiar">Copiar link</button></div>';
+
+      document.getElementById("btn-copiar").onclick = e => {
+        navigator.clipboard.writeText(location.href).then(() => { e.target.textContent = "Link copiado!"; });
+      };
+      document.getElementById("btn-compartilhar").onclick = () => {
+        if (navigator.share) navigator.share({ title: n.titulo, url: location.href });
+        else window.open("https://wa.me/?text=" + encodeURIComponent(n.titulo + " " + location.href), "_blank");
+      };
+    }
+
+    const rel = noticiasOrdenadas().filter(x => x !== n).sort((a, b) => (b.categoria === (n && n.categoria)) - (a.categoria === (n && n.categoria))).slice(0, 4);
+    document.getElementById("relacionadas").innerHTML = rel.map(x => '<li><a href="noticia.html?id=' + encodeURIComponent(x.id) + '">' + esc(x.titulo) + "</a></li>").join("");
+  </script>
+</body>
+</html>

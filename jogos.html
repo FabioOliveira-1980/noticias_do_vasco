@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notícias do Vasco — Jogos</title>
+  <meta name="description" content="Calendário de jogos e resultados do Vasco.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body data-pagina="jogos">
+  <div class="pagina-titulo"><div class="container">
+    <h1>Jogos</h1>
+    <p>Calendário, onde assistir e resultados.</p>
+  </div></div>
+
+  <main class="container secao">
+    <div class="grade-principal">
+      <section>
+        <div class="abas" role="tablist">
+          <button class="aba ativo" data-aba="proximos" role="tab">Próximos</button>
+          <button class="aba" data-aba="resultados" role="tab">Resultados</button>
+        </div>
+        <div id="lista-jogos"></div>
+      </section>
+      <aside>
+        <div class="painel">
+          <div class="painel-cab">Classificação</div>
+          <div class="painel-corpo" id="painel-tabela"></div>
+        </div>
+        <div class="painel">
+          <div class="painel-cab">Últimos 5</div>
+          <div class="painel-corpo" id="forma"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/dados.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    const { D, esc, proximos, realizados, partidaHTML, dataJogo, resultado } = Site;
+    let aba = location.hash === "#resultados" ? "resultados" : "proximos";
+
+    function render() {
+      document.querySelectorAll(".aba").forEach(b => b.classList.toggle("ativo", b.dataset.aba === aba));
+      const itens = aba === "proximos" ? proximos() : realizados();
+      document.getElementById("lista-jogos").innerHTML = itens.length ? itens.map(j =>
+        '<div class="partida"><div class="partida-topo"><span class="comp">' + esc(j.competicao) + "</span>" +
+        "<span>" + esc(dataJogo(j.data)) + "</span>" +
+        (j.gols ? '<span class="resultado ' + resultado(j) + '">' + { V: "Vitória", E: "Empate", D: "Derrota" }[resultado(j)] + "</span>" : "") +
+        "</div>" + partidaHTML(j) +
+        '<div class="jogo-info">' + esc(j.local) + (j.transmissao ? " · <strong>" + esc(j.transmissao) + "</strong>" : "") + "</div></div>"
+      ).join("") : '<div class="vazio">Nada por aqui ainda.</div>';
+    }
+    document.querySelector(".abas").addEventListener("click", e => {
+      const b = e.target.closest(".aba"); if (!b) return;
+      aba = b.dataset.aba;
+      history.replaceState(null, "", aba === "resultados" ? "#resultados" : location.pathname);
+      render();
+    });
+
+    document.getElementById("painel-tabela").innerHTML =
+      '<table class="tabela"><thead><tr><th>#</th><th>Time</th><th class="num">P</th><th class="num">SG</th></tr></thead><tbody>' +
+      D.tabela.map(t => '<tr' + (t.nosso ? ' class="nosso"' : "") + '><td><span class="pos">' + t.pos + "</span></td><td>" + esc(t.time) + '</td><td class="num">' + t.pts + '</td><td class="num">' + t.sg + "</td></tr>").join("") +
+      "</tbody></table>";
+
+    document.getElementById("forma").innerHTML = '<div style="display:flex;gap:6px">' +
+      realizados().slice(0, 5).map(j => '<span class="resultado ' + resultado(j) + '" style="font-size:.85rem;padding:6px 10px" title="' + esc(j.adversario) + '">' + resultado(j) + "</span>").join("") + "</div>";
+
+    render();
+  </script>
+</body>
+</html>
